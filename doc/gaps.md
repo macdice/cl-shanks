@@ -1,10 +1,10 @@
 # What the shared files don't say
 
 cl-shanks's checker was written from [pony-semantics](https://github.com/macdice/pony-semantics)
-at b23a739.  These are the places where that wasn't enough, and Shanks's Lisp
+at b23a739, and it now uses ab90cd7.  These are the places where that wasn't enough, and Shanks's Lisp
 (or ponyc's source) had to be read.  "Unspecified" in `src/` marks each.
 
-## 1. Corrections, in pony-semantics-corrections.patch
+## 1. Corrections, made there in 80c6143
 
 | Where | What |
 |---|---|
@@ -45,29 +45,71 @@ Best made rules, or declared in the format:
 
 ## 3. Passes
 
-`.errors` gives every message's pass and place, and rules give their places, so
-which errors ponyc gets as far as reporting follows: those of the earliest
-pass.  cl-shanks works this out when it is built, where Shanks and hoof have
-lists of message prefixes.  What is missing:
+Each `expect` of the rules now names its message in `.errors`, by `(source
+error ...)`, and `.errors` gives its pass; so which errors ponyc gets as far as
+reporting follows without looking at any text: those of the earliest pass.
+What is still only in the code here:
 
-- about 50 of the rules' messages aren't in `.errors` as written, some because
-  the text has been filled in ("%s %s cannot specify bareness").  If `expect` named the `.errors` entry, neither
-  the text nor the place would have to be matched;
 - a lambda's or object literal's body goes through the passes only when
   the expr pass reaches it, so its earlier passes' errors count as expr's;
 - "field left undefined in constructor" isn't given after another verify error
-  in the method.
+  in the method;
+- the passes of the messages that ponyc hasn't (below), and of the host's own.
 
 ## 4. The trees
 
-The rules match `(call F ARGS NAMED)`, `(dot E X TARGS)` and many more, and
-`node-part` reads what the parser recorded, but no file says what they are or
-how they come from ponyc's tree, whose shape `.grammar` does give.  This was the
-largest thing to read from Shanks (about 400 lines here).  The syntax pass's
-errors found on the way are what `.syntax` still lacks.  Also unsaid: Γ's `env`
-entries are described as lists, but compared as if each were a thing of its own.
+The trees the rules match weren't described, and were the largest thing to read
+from Shanks.  `tree-format-1.md` and `.trees`, written from this, now say:
+`cl-shanks --trees FILE...` writes a program's trees for pony-semantics's
+`tools/check-trees`.  For 2,346 files they are the same as Shanks's, but that
+Shanks reads the Pony names `t` and `nil` as true and false.
 
-## 5. Valid programs the rules reject
+What is left: the syntax pass's errors found while making them are what
+`.syntax` still lacks, and Γ's `env` entries are described as lists, but
+compared as if each were a thing of its own.
+
+## 5. Where the rules and ponyc disagree
+
+ponyc 0.78.2's own front end (`tools/ponyc-front/build` in pony-semantics) was
+asked about small programs for the messages it doesn't have.  Shanks and
+cl-shanks say the same of all of them, so these are the rules'.
+
+The rules reject what ponyc accepts:
+
+| Program | The rules say |
+|---|---|
+| `(consume a.b).x = 1` | consuming a field is only allowed if it is reassigned... |
+| `s = f(consume s, if b then return else 1 end)`, `s` a field | this return leaves the assignment to 's' while 's' is consumed |
+| a `\noalloc\` method that calls a behaviour | a 'noalloc' method cannot call a behaviour... |
+| an interface that provides a trait with a `\noalloc\` method | interface I inherits the 'noalloc' method... |
+| `class C[A = C]`, `class C[A, B = C[A]]` | default type argument for 'A' depends on itself |
+| a trait's method body with a local named as a field of the class that provides the trait | can't reuse name (ponyc: only for a method's name) |
+| `(let _ = U8(1)) + 1` | can't read from '_' |
+
+ponyc rejects what the rules accept:
+
+| Program | ponyc says |
+|---|---|
+| a trait with methods `foo` and `fOO` | can't reuse name 'fOO' |
+| a class that provides two traits, one with `foo` and one with `fOO` | provided method 'fOO' differs only in case from 'foo' |
+| `try return else None then ... end` | try expression never results in an error |
+
+Both reject, but not alike: a call of a `ref` method on `this` before all the
+fields are set (ponyc: "receiver type is not a subtype of target type"); a
+struct in a union, `if c then S else None end` ("right side must be a subtype of
+left side"); a local consumed in a `then` clause that a `break` leaves by
+("identifier 's' is consumed when the loop exits"); `iftype (A, A) <: ...`
+("can't reuse name 'A'").
+
+ponyc fails an assertion (as built there, with assertions on) for `1.>add(1)`,
+for a local called `tHIS`, and for a field and a method of one name; the rules
+accept the last.  Of the annotations, the rules know a `nomutate` that isn't in
+0.78.2.
+
+Not asked: "Cannot reassign parent object of a consumed field...", "the compiler
+can't yet match a whole tuple...", and the three from later ponycs.
+
+## 6. Valid programs the rules reject
 
 ponyc compiles its standard library.  Both checkers, checking its packages'
 tests as programs, report:
@@ -80,8 +122,8 @@ tests as programs, report:
 | files `_non_root_test.pony` | "array element not a subtype of specified array type" | not looked into |
 | net `_test_send.pony` | "match is exhaustive, the else clause is unreachable" | not looked into |
 
-## 6. Conformance cases not as ponyc
+## 7. Conformance cases not as ponyc
 
-With the patch: ponyc/00159 and 00162 (a recursive generic's constraint errors)
+ponyc/00159 and 00162 (a recursive generic's constraint errors)
 and ponyc/00434 ("type parameter constraint has no valid capability", which no
 rule gives).  Shanks gets the same three wrong.

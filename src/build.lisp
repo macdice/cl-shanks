@@ -10,7 +10,7 @@
 (declaim (sb-ext:muffle-conditions sb-ext:compiler-note))
 (let ((out (merge-pathnames "build/" cl-shanks::*top*)))
   (ensure-directories-exist out)
-  (dolist (f '("lexer" "grammar" "types" "runtime" "compile" "natives" "rules" "tree" "host" "check" "selftest" "main"))
+  (dolist (f '("lexer" "grammar" "types" "runtime" "compile" "natives" "rules" "tree" "host" "dump" "check" "selftest" "main"))
     (multiple-value-bind (fasl warn fail)
         (compile-file (merge-pathnames (format nil "src/~a.lisp" f) cl-shanks::*top*)
                       :output-file (merge-pathnames (format nil "~a.fasl" f) out))

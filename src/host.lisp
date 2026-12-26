@@ -172,22 +172,24 @@
                    (t (let ((j (search p s :start2 i))) (unless j (return-from fits-parts nil)) (setf i (+ j (length p)))))))
     len))
 (defparameter *text-passes* (make-hash-table :test 'equal))
-(defparameter *not-in-errors*
-  ;; Unspecified: messages the rules give whose text .errors doesn't have.
-  '(("can't be infinitely recursive" #%typealias_recursion) ("which differs from 'this' only by case" #%scope)
-    ("before the field is reassigned." #%verify) ("Cannot look up member" #%expr) ("Cannot consume a field on the left-hand side" #%verify)
-    ("during reachability analysis" #%reach) ("the subtype in an iftype" #%scope) ("constraint contains an arrow type" #%syntax) ("a bare lambda cannot be partial" #%syntax) ("can only use 'this' for a viewpoint" #%syntax)
-    ("invalid provides type. Can only be" #%syntax) ("specialization" #%verify)
-    ("Use scheme" #%package) ("cdefine:" #%package) ("cincludedir:" #%package)))
+(defparameter *none-of-ponycs*
+  ;; Messages of the rules that ponyc hasn't, or that are the host's own.
+  '(("which differs from 'this' only by case" #%scope) ("before the field is reassigned." #%verify) ("invalid provides type. Can only be" #%syntax)
+    ("Cannot consume a field on the left-hand side" #%verify) ("names the type parameter" #%scope) ("Use scheme" #%package)
+    ("cdefine:" #%package) ("cincludedir:" #%package)))
+(defun best-pass (s messages)
+  "The pass of the one of MESSAGES, (PARTS . PASS)s, with most text in common with S, if any fits."
+  (let ((best -1) (pass nil))
+    (loop for (parts . p) in messages for len = (fits-parts parts s) when (and len (> len best)) do (setf best len pass p))
+    (values pass best)))
 (defun text-pass (s)
-  "The pass that gives the message S: that of the .errors format with most text in common."
+  "The pass that gives the message S, going by its text."
   (multiple-value-bind (p found) (gethash s *text-passes*)
     (if found p
         (setf (gethash s *text-passes*)
-              (let ((best 0) (pass nil))
-                (loop for (parts . p) in *message-parts* for len = (fits-parts parts s)
-                      when (and len (> len best)) do (setf best len pass p))
-                (or (second (find-if (lambda (x) (search (first x) s)) *not-in-errors*)) (and (> best 6) pass) '#%expr))))))
+              (or (second (find-if (lambda (x) (search (first x) s)) *none-of-ponycs*))
+                  (multiple-value-bind (p n) (best-pass s *message-parts*) (and (> n 6) p))
+                  '#%expr)))))
 
 (defstruct (flaw (:type list)) file line text pass)
 (defun late-pass-p (p) (> (pass-index p) (pass-index '#%final)))
@@ -217,7 +219,10 @@
   (unless (and (sym-is judgment "fields-set")
                (loop for es on (gamma #%errors) until (eq es *method-start*)
                      thereis (and (eq (flaw-pass (car es)) '#%verify) (not (search "undefined" (flaw-text (car es)))))))
-    (report (fill-in fmt args) pass)))
+    (let ((text (fill-in fmt args)))
+      (report text (if (consp pass)
+                       (earliest (mapcar #'second (or (remove-if-not (lambda (m) (fits-parts (message-parts (first m)) text)) pass) pass)))
+                       pass)))))
 
 ;;; Judgments with something around their rules
 

@@ -63,7 +63,7 @@
 
 ;;; What a file declares.
 
-(defstruct judgment name ascii ins outs flags rules fn sources)
+(defstruct judgment name ascii ins outs flags rules fn)
 (defstruct operation name ascii min max fn)
 (defstruct rtable name ascii keys outs rest rows)
 
@@ -76,24 +76,15 @@
 (defun line-sym-p (x) (and (symbolp x) x (let ((n (symbol-name x))) (or (every (lambda (c) (char= c #\─)) n) (and (>= (length n) 3) (every (lambda (c) (char= c #\-)) n))))))
 (defun after-arrow (l) (let ((m (member (rsym "→") l))) (values (ldiff l m) (cdr m))))
 
-(defun sources (l)
-  "The \"FILE:LINE\"s of ponyc's that the (source reverse-engineered ...) forms in L name."
-  (loop for x in l when (and (consp x) (sym-is (car x) "source") (sym-is (second x) "reverse-engineered"))
-        append (loop for s in (cddr x) when (prefix-p* "ponyc:" s) collect (subseq s 6))))
-(defun prefix-p* (p s) (and (>= (length s) (length p)) (string= p s :end2 (length p))))
-
 (defun parse-rule (r)
-  "(NAME PREMISES CONCLUSION SOURCES) of a (rule ...) form, in either order."
-  (let ((l (remove-if (lambda (x) (and (consp x) (sym-is (car x) "source"))) (cdr r))) (sources (sources (cdr r))))
+  "(NAME PREMISES CONCLUSION LINKS) of a (rule ...) form, in either order,
+LINKS the TEXTs of its (source error ...)s, one list for each expect."
+  (let ((l (remove-if (lambda (x) (and (consp x) (sym-is (car x) "source"))) (cdr r))) (links (loop for x in (cdr r) when (and (consp x) (sym-is (car x) "source") (sym-is (second x) "error")) collect (cddr x))))
     (if (or (consp (car l)) (line-sym-p (car l)))
         (let ((m (member-if #'line-sym-p l)))
           (unless (= (length m) 3) (error "a rule without one line: ~s" r))
-          (list (second m) (ldiff l m) (third m) sources))
-        (list (car l) (remove-if #'line-sym-p (butlast (cdr l))) (car (last l)) sources))))
-
-(defparameter *undeclared* (list (rsym "member"))
-  "Words the rules use that their file doesn't declare, to go when it is
-corrected.  (member X L), version 3's, is the rest of L from X.")
+          (list (second m) (ldiff l m) (third m) links))
+        (list (car l) (remove-if #'line-sym-p (butlast (cdr l))) (car (last l)) links))))
 
 (defun declare-form (f)
   (let ((flags nil) (x f))
@@ -107,7 +98,7 @@ corrected.  (member X L), version 3's, is the rest of L from X.")
            (multiple-value-bind (ins outs) (after-arrow (cdr sig))
              (let ((ascii (or ascii (car sig))))
                (claim (car sig)
-                      (make-judgment :name (car sig) :ascii ascii :ins ins :outs outs :flags flags :fn (fn-name "J" ascii) :sources (sources (cdr l))
+                      (make-judgment :name (car sig) :ascii ascii :ins ins :outs outs :flags flags :fn (fn-name "J" ascii)
                                      :rules (loop for r in (cdr l) when (and (consp r) (sym-is (car r) "rule")) collect (parse-rule r))))))))
         ((sym-is (car x) "operation")
          (let* ((ascii (second x)) (name (if (symbolp (third x)) (third x) ascii)) (a (cdr (assoc (rsym "arity") (remove-if-not #'consp x)))))
@@ -119,40 +110,31 @@ corrected.  (member X L), version 3's, is the rest of L from X.")
              (let* ((lastc (symbol-name (car (last cols)))) (rest (and (> (length lastc) 3) (string= "..." lastc :start2 (- (length lastc) 3)))))
                (claim name (make-rtable :name name :ascii name :keys keys :outs outs :rest rest :rows rows))))))
         ((sym-is (car x) "literals") (setf *literals* (cdr x)))
-        ((sym-is (car x) "vocabulary") (setf *words* (append *undeclared* (remove-duplicates (mapcar #'caar (cdr x))))))))))
+        ((sym-is (car x) "vocabulary") (setf *words* (remove-duplicates (mapcar #'caar (cdr x)))))))))
 
-;;; Which pass of ponyc's gives a message: .errors says where in ponyc
-;;; each is reported and by which pass, and a rule says where in ponyc
-;;; it comes from.
+;;; Which pass of ponyc's gives a message: a rule's (source error ...)s
+;;; name the .errors entry of each expect, and an entry its pass.
 
 (defparameter *errors-file* (read-rules (merge-pathnames "spec/pony-0.78.2/pony-0.78.2.errors" *top*)))
 (defparameter *passes* (cdr (assoc (rsym "passes") *errors-file*)))
 (defun pass-index (p) (or (position p *passes*) (error "no pass ~a" p)))
-(defparameter *wrong-passes*
-  ;; Corrections for .errors, which the conformance suite shows: the
-  ;; first is given by the expr pass's code, with others of that pass's
-  ;; (ponyc/00894), the second is not said where a use
-  ;; before it is wrong too (ponyc/00990).  The third is ponyc's even when
-  ;; it stops after its syntax pass, as .divergences says (ponyc/00803).
-  '(("left side must be something that can be assigned to" "expr/operator.c:583" "expr")
-    ("Local variable %s is not assigned a value in all code paths" "ast/symtab.c:320" "expr")
-    ("invalid provides type. Can only be interfaces, traits and intersects of those." nil "syntax")))
 (defparameter *messages*
   (loop for f in *errors-file* when (sym-is (car f) "error")
-        collect (let ((source (second (assoc (rsym "source") (cddr f)))))
-                  (list (second f)
-                        (let ((w (find-if (lambda (w) (and (string= (first w) (second f)) (or (null (second w)) (string= (second w) source)))) *wrong-passes*)))
-                          (if w (rsym (third w)) (second (assoc (rsym "pass") (cddr f)))))
-                        source))))
+        collect (flet ((part (k) (second (assoc (rsym k) (cddr f))))) (list (second f) (part "pass") (concatenate 'string "ponyc:" (part "source")))))
+  "(FORMAT PASS SOURCE) for each error of .errors.")
 (defun earliest (passes) (and passes (reduce (lambda (a b) (if (< (pass-index b) (pass-index a)) b a)) passes)))
-(defun source-file (s) (subseq s 0 (position #\: s)))
-(defun source-line (s) (parse-integer s :start (1+ (position #\: s))))
-(defun message-pass (fmt sources)
-  "The pass that gives the message FMT of a rule from SOURCES, if the
-files say; else nil, to be told by the message (see TEXT-PASS)."
-  (when (and (stringp fmt) (> (length (remove-if-not #'alpha-char-p fmt)) 6))
-    (let ((all (remove fmt *messages* :key #'car :test-not #'string=)))
-      (earliest (mapcar #'second (or (remove-if-not (lambda (m) (member (third m) sources :test #'string=)) all) all))))))
+(defvar *links* nil "Those of the expects of the rule being compiled still to come.")
+(defun next-link ()
+  "What an expect's message may be: a pass; (FORMAT PASS)s, if the pass
+depends on which it is; or nil, if ponyc has no such message."
+  (let ((link (pop *links*)))
+    ;; (A file from before (source error ...) has none: tools/check-errors
+    ;; checks that one that has them has them all.)
+    (unless (or (null link) (equal (first link) "none"))
+      (let ((ms (mapcar (lambda (l) (or (find l *messages* :key #'third :test #'string=) (oops "no message ~a" l))) link)))
+        (if (or (every (lambda (m) (eq (second m) (second (first ms)))) ms) (every (lambda (m) (string= (first m) (first (first ms)))) ms))
+            (earliest (mapcar #'second ms))
+            (mapcar (lambda (m) (list (first m) (second m))) ms))))))
 
 ;;; Expressions.  *VARS* maps the metavariables bound so far to Lisp's.
 
@@ -287,7 +269,6 @@ files say; else nil, to be told by the message (see TEXT-PASS)."
       (member-form (cx-e x) (cx-e l))))
 (defword "∈" (x l) (in-form x l))
 (defword "∉" (x l) `(not ,(in-form x l)))
-(defword "member" (x l) `(member ,(cx-e x) ,(cx-e l) :test #'equal))
 (defword "dom" (d) (declare (ignore d)) `(mapcar #'car (gamma ,(rsym "tparams"))))
 (defword "Δ" (n) `(cdr (assoc ,(cx-e n) (gamma ,(rsym "tparams")))))
 (defword "builtin" (n) `(builtin-type ,(name-arg n)))
@@ -355,9 +336,10 @@ files say; else nil, to be told by the message (see TEXT-PASS)."
        (let ((vs (loop for (k e) in (car a) collect (list k (gensym "W") (cx-e e)))))
          `(let ,(mapcar #'cdr vs) (let-gamma ,(loop for (k v) in vs collect (list (name-arg* k) v)) ,(cx-premises (cdr a))))))
       ((sym-is h "expect")
+       (let ((link (next-link)))
        `(or ,(cx-premise (first a))
             (progn (rules-report ',(judgment-ascii (first *in*)) ',(second *in*) ,(second a) (list ,@(mapcar #'cx-e (cddr a)))
-                          ',(message-pass (second a) (third *in*))) t)))
+                          ',link) t))))
       (t (let ((g (gethash h *names*)))
            (unless (judgment-p g) (oops "~s isn't a premise" p))
            (let* ((k (length (judgment-ins g))) (outs (nthcdr k a)) (vs (loop repeat (length outs) collect (gensym "O"))))
@@ -369,8 +351,8 @@ files say; else nil, to be told by the message (see TEXT-PASS)."
                    call))))))))
 
 (defun cx-rule (j rule args)
-  (destructuring-bind (name premises conclusion &optional sources) rule
-    (let ((*in* (list j name (or sources (judgment-sources j)))) (*vars* nil))
+  (destructuring-bind (name premises conclusion links) rule
+    (let ((*in* (list j name)) (*vars* nil) (*links* links))
       (unless (eq (car conclusion) (judgment-name j)) (oops "concludes ~s" (car conclusion)))
       (unless (= (length (cdr conclusion)) (+ (length args) (length (judgment-outs j)))) (oops "the conclusion has ~d positions" (length (cdr conclusion))))
       (wrap-decls
@@ -381,7 +363,7 @@ files say; else nil, to be told by the message (see TEXT-PASS)."
                              collect (if (and p (symbolp p) (not (eq p t)) (not (sym-is p "_")) (not (member p *literals*)) (not (assoc p *vars*)))
                                          (progn (push (cons p v) *vars*) t)
                                          (cx-p p v))))
-                (ps (mapcar #'cx-premise premises)))
+                (ps (prog1 (mapcar #'cx-premise premises) (when *links* (oops "more (source error ...)s than expects")))))
            `(when (and ,@match ,@ps)
               (return-from judgment (values t ,@(mapcar #'cx-e (nthcdr (1+ k) conclusion)))))))))))
 

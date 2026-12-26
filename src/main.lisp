@@ -98,6 +98,7 @@
                                             (funcall (find-symbol "PROFILE-RUN" :cl-shanks) (lambda () (if (checked-ok (second args)) 0 1))))
                                            ((second args) (if (checked-ok (second args)) 0 1))
                                            (t (format stderr "usage: cl-shanks --check FILE-OR-DIRECTORY~%") 2)))
+                                    ((string= (first args) "--trees") (cl-shanks.check::dump-trees (rest args) *standard-output*) 0)
                                     ((string= (first args) "--selftest")
                                      ;; The release's directory in spec/, and a file for the conformance suite's errors.
                                      (cl-shanks.check::selftest (second args) (third args)) 0)

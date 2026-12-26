@@ -123,10 +123,10 @@ ponyc/00061
   4: function body isn't the result type
 ponyc/00062
 ponyc/00063
-  1: constraint contains an arrow type; arrow types can't be used as type constraints
-  2: constraint contains an arrow type; arrow types can't be used as type constraints
+  1: arrow types can't be used as type constraints
+  2: arrow types can't be used as type constraints
 ponyc/00064
-  2: constraint contains an arrow type; arrow types can't be used as type constraints
+  2: arrow types can't be used as type constraints
 ponyc/00065
 ponyc/00066
   3: type does not implement its provides list
@@ -404,7 +404,6 @@ ponyc/00216
 ponyc/00217
   5: only type aliases for a single concrete type can be exported
 ponyc/00218
-  1: only type aliases for a single concrete type can be exported
   1: a type alias must specify a type
   1: exported type alias must have a target type
 ponyc/00219
@@ -721,6 +720,7 @@ ponyc/00399
 ponyc/00400
   3: can't lookup an _init function on a primitive
 ponyc/00401
+  3: a type parameter with no constraint can only have #any as its capability
 ponyc/00402
   9: this parameter must be sendable (iso, val or tag)
 ponyc/00403

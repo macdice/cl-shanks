@@ -24,6 +24,7 @@ Programs are checked before they run, and one with errors doesn't run:
     ./cl-shanks PROGRAM [ARGS...]     # check, then run
     ./cl-shanks --check PROGRAM       # only check
     ./cl-shanks --unchecked PROGRAM   # only run
+    ./cl-shanks --trees FILE...       # write the trees the rules match
 
 The type rules are data, in `spec/`, and `src/rules.lisp` compiles them to
 Lisp functions when cl-shanks is built.  `src/tree.lisp` makes the trees the

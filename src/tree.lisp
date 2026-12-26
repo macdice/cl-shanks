@@ -1,9 +1,10 @@
 ;;;; tree.lisp --- From ponyc's tree to the one the shared rules match.
 ;;;;
 ;;;; The rules take a program as lists: (call F ARGS NAMED), (dot E X
-;;;; TARGS), (nom NAME ARGS) and so on.  No shared file says what they
-;;;; are, so this follows Shanks's parser (shanks-parser.el), with the
-;;;; errors ponyc's syntax pass gives on the way.  What the parser knows
+;;;; TARGS), (nom NAME ARGS) and so on.  pony-semantics's .trees file and
+;;;; tree-format-1.md say what they are.  This follows Shanks's parser
+;;;; (shanks-parser.el), with the errors ponyc's syntax pass gives on the
+;;;; way.  What the parser knows
 ;;;; of a node beyond its shape is in tables, for node-part.
 
 (in-package :cl-shanks.check)
@@ -212,7 +213,7 @@
           (tree-ref (name (kid n 0))))
          (tk_this (list '#%this)) (tk_true (list '#%lit t)) (tk_false (list '#%lit nil))
          ((tk_int tk_float) (list '#%lit (number-value* n)))
-         (tk_string (list '#%str (text n)))
+         (tk_string (list '#%str (map 'string #'code-char (pn-value n)))) ; its bytes, a character each
          (tk_location (list '#%loc (pn-line n)))
          (tk_tuple (cons '#%tuple (mapcar #'tree-seq (pn-kids n))))
          (tk_array (let ((ty (and (some-kid n 0) (tree-type (kid n 0))))) (list* '#%array ty (seq-items (s? 1)))))
