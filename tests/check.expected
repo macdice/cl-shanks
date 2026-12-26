@@ -1,0 +1,2990 @@
+ponyc/00000
+  1: unterminated annotations
+ponyc/00001
+  1: expected annotation after \
+ponyc/00002
+  1: annotations starting with 'ponyint' are reserved for internal use
+ponyc/00003
+  1: a 'packed' annotation can only appear on a struct declaration
+  1: an 'exhaustive' annotation can only appear on a match expression
+  1: a 'by_value' annotation can only appear on a parameter or return type of an FFI declaration
+  3: a 'likely' annotation can only appear on the condition of an if, while, or until, or on the case of a match
+  4: a 'unlikely' annotation can only appear on the condition of an if, while, or until, or on the case of a match
+ponyc/00004
+  1: an 'inline' annotation can only appear on a fun declaration
+ponyc/00005
+  1: an 'inline' annotation can only appear on a fun declaration
+ponyc/00006
+  1: a 'noinline' annotation can only appear on a fun declaration
+ponyc/00007
+  1: a 'noinline' annotation can only appear on a fun declaration
+ponyc/00008
+  2: annotation 'noinline' does not accept an argument
+ponyc/00009
+  2: 'inline' argument is too large
+ponyc/00010
+  1: duplicate 'inline' annotations on the same method
+  1: duplicate 'inline' annotations on the same method
+ponyc/00011
+  1: 'inline' and 'noinline' cannot both appear on the same method
+  1: 'inline' and 'noinline' cannot both appear on the same method
+ponyc/00012
+  2: 'inline' argument must be a positive integer
+ponyc/00013
+  1: annotation 'nodoc' does not accept an argument
+ponyc/00014
+  10: array element not a subtype of specified array type
+ponyc/00015
+  10: array element not a subtype of specified array type
+ponyc/00016
+  8: function body isn't the result type
+ponyc/00017
+ponyc/00018
+  10: array element not a subtype of specified array type
+ponyc/00019
+  10: array element not a subtype of specified array type
+ponyc/00020
+ponyc/00021
+ponyc/00022
+ponyc/00023
+ponyc/00024
+  5: an empty array literal must specify the element type or it must be inferable from context
+  6: an empty array literal must specify the element type or it must be inferable from context
+ponyc/00025
+ponyc/00026
+  1: an embedded field must be assigned using a constructor
+ponyc/00027
+ponyc/00028
+ponyc/00029
+ponyc/00030
+ponyc/00031
+ponyc/00032
+ponyc/00033
+  2: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00034
+  4: not enough type arguments
+ponyc/00035
+  3: tuples are one indexed not zero indexed. Did you mean _1?
+ponyc/00036
+  3: tuple index 2 is out of valid range. Valid range is [1, 2]
+ponyc/00037
+  3: lambda return type: tag
+ponyc/00038
+  2: function return type: iso
+ponyc/00039
+  4: can only take the address of a local, field or method
+ponyc/00040
+  4: object literal fields must be initialized
+ponyc/00041
+  3: declaration of 'x' appears after use
+ponyc/00042
+  1: type alias 'A' can't be infinitely recursive
+ponyc/00043
+  2: type alias 'X' can't be infinitely recursive
+ponyc/00044
+  2: use return only to exit early from a method, not at the end
+ponyc/00045
+  6: return value cannot be a control statement
+ponyc/00046
+  6: Unreachable code
+ponyc/00047
+  3: can't reference a method without calling it
+  3: this pattern can never match
+ponyc/00048
+  4: can't assign to an element of a tuple
+ponyc/00049
+  3: could not infer literal type, no valid types found
+  3: cannot infer type of $1$0
+  3: cannot infer type of x
+ponyc/00050
+  7: an embedded field must be assigned using a constructor
+ponyc/00051
+  3: can't use an undefined variable in an expression
+  4: can't use an undefined variable in an expression
+ponyc/00052
+  5: can't call a constructor on a type intersection: (None val & Foo ref)
+ponyc/00053
+  5: right side must be a subtype of left side
+  10: right side must be a subtype of left side
+ponyc/00054
+  4: Value formal parameters not yet supported
+ponyc/00055
+  1: type parameter shadows existing type
+ponyc/00056
+  2: can't reuse name 'B'
+ponyc/00057
+ponyc/00058
+  9: receiver type is not a subtype of target type
+ponyc/00059
+  9: receiver type is not a subtype of target type
+ponyc/00060
+  7: right side must be a subtype of left side
+ponyc/00061
+  4: function body isn't the result type
+ponyc/00062
+ponyc/00063
+  1: constraint contains an arrow type; arrow types can't be used as type constraints
+  2: constraint contains an arrow type; arrow types can't be used as type constraints
+ponyc/00064
+  2: constraint contains an arrow type; arrow types can't be used as type constraints
+ponyc/00065
+ponyc/00066
+  3: type does not implement its provides list
+ponyc/00067
+  3: right side must be a subtype of left side
+ponyc/00068
+ponyc/00069
+  4: not enough type arguments
+ponyc/00070
+ponyc/00071
+  2: a capability set can only appear in a type constraint
+ponyc/00072
+  5: not enough arguments
+ponyc/00073
+  2: can't find declaration of 'u'
+ponyc/00074
+ponyc/00075
+ponyc/00076
+  3: array element not a subtype of specified array type
+ponyc/00077
+  3: can't find declaration of 'x'
+  3: left side must be something that can be assigned to
+ponyc/00078
+  5: not enough type arguments
+ponyc/00079
+  6: can't reference 'this' in a default argument
+ponyc/00080
+  3: can't find declaration of 'y'
+ponyc/00081
+  1: the Main actor cannot have type parameters
+ponyc/00082
+  3: a lambda parameter must specify a type or be inferable from context
+ponyc/00083
+  4: this capture violates capabilities
+ponyc/00084
+ponyc/00085
+ponyc/00086
+  3: argument not assignable to parameter
+  4: cannot infer type of b
+ponyc/00087
+  4: cannot pass tuples as FFI arguments
+ponyc/00088
+  4: an FFI function cannot return a tuple
+ponyc/00089
+  4: Can't call an FFI function in a default method or behavior
+ponyc/00090
+  4: Can't call an FFI function in a default method or behavior
+ponyc/00091
+  4: Can't call an FFI function in a default method or behavior
+ponyc/00092
+  4: Can't call an FFI function in a default method or behavior
+ponyc/00093
+  4: an FFI function cannot return a tuple
+ponyc/00094
+ponyc/00095
+ponyc/00096
+  3: Cannot cast uninferred numeric literal
+  4: Cannot cast uninferred numeric literal
+ponyc/00097
+  3: Cannot cast uninferred literal
+ponyc/00098
+ponyc/00099
+ponyc/00100
+  5: could not infer literal type, no valid types found
+ponyc/00101
+  19: the 'foo' methods of this union type have different parameter names; this prevents their use as named arguments
+  22: the 'foo' methods of this union type have different parameter names; this prevents their use as named arguments
+ponyc/00102
+ponyc/00103
+ponyc/00104
+  6: identity comparison with a new object will always be false
+ponyc/00105
+ponyc/00106
+  4: identity comparison with a new object will always be false
+ponyc/00107
+  6: identity comparison with a new object will always be false
+ponyc/00108
+  6: identity comparison with a new object will always be false
+ponyc/00109
+  6: identity comparison with a new object will always be false
+ponyc/00110
+  6: identity comparison with a new object will always be false
+ponyc/00111
+ponyc/00112
+ponyc/00113
+  8: type argument is outside its constraint
+ponyc/00114
+  7: identity comparison between disjoint concrete types C ref and D ref will always be false
+ponyc/00115
+  7: identity comparison between disjoint concrete types C ref and D ref will always be false
+ponyc/00116
+  7: identity comparison between disjoint concrete types C ref and A tag will always be false
+ponyc/00117
+  6: identity comparison between disjoint concrete types C ref and None val will always be false
+ponyc/00118
+  6: identity comparison between disjoint concrete types P val and None val will always be false
+ponyc/00119
+  7: identity comparison between disjoint concrete types C ref and S ref will always be false
+ponyc/00120
+  3: identity comparison between disjoint concrete types U32 val^ and U64 val^ will always be false
+ponyc/00121
+  7: identity comparison between disjoint concrete types A tag and B tag will always be false
+ponyc/00122
+  9: identity comparison between disjoint concrete types C ref and D ref will always be false
+ponyc/00123
+  6: identity comparison between disjoint concrete types C ref and D ref will always be false
+ponyc/00124
+  5: identity comparison with a new object will always be false
+ponyc/00125
+  5: identity comparison between disjoint concrete types $object14 val and $object19 val will always be false
+ponyc/00126
+  2: a 'nosupertype' type cannot specify a provides list
+ponyc/00127
+  8: argument not assignable to parameter
+ponyc/00128
+  2: embedded fields must be classes or structs
+  2: embedded fields must be classes or structs
+ponyc/00129
+ponyc/00130
+  6: function body isn't the result type
+ponyc/00131
+  3: Cannot look up member _2 on a literal
+ponyc/00132
+  2: interfaces can't have private methods, only traits can
+ponyc/00133
+  3: right side must be something that can be assigned
+ponyc/00134
+  6: this capture violates capabilities
+ponyc/00135
+  4: this capture violates capabilities
+ponyc/00136
+  3: Invalid type for field of assignment: String iso^
+ponyc/00137
+  3: invalid parameter type for a parameter with a default argument: Foo iso^
+ponyc/00138
+  4: couldn't find 'eq' in 'Array'
+  4: this pattern element doesn't support structural equality
+ponyc/00139
+  6: this capture is unsound
+ponyc/00140
+  6: this capture is unsound
+ponyc/00141
+  4: this capture is unsound
+ponyc/00142
+ponyc/00143
+ponyc/00144
+ponyc/00145
+ponyc/00146
+ponyc/00147
+  7: this capture is unsound
+  7: this capture is unsound
+ponyc/00148
+  4: this capture is unsound
+ponyc/00149
+ponyc/00150
+  5: this capture is unsound
+ponyc/00151
+  5: this capture is unsound
+  5: this capture is unsound
+ponyc/00152
+  5: argument not assignable to parameter
+ponyc/00153
+  10: argument not assignable to parameter
+ponyc/00154
+  5: argument not assignable to parameter
+ponyc/00155
+  6: argument not assignable to parameter
+ponyc/00156
+  6: argument not assignable to parameter
+ponyc/00157
+  11: argument not assignable to parameter
+ponyc/00158
+  2: function body isn't the result type
+ponyc/00159
+  2: function body isn't the result type
+ponyc/00160
+ponyc/00161
+ponyc/00162
+  5: type argument is outside its constraint
+  5: argument not assignable to parameter
+ponyc/00163
+  1: type parameter 'A' can't appear directly in its own constraint
+  1: type parameter 'B' can't appear directly in its own constraint
+ponyc/00164
+ponyc/00165
+ponyc/00166
+ponyc/00167
+ponyc/00168
+  3: Cannot infer type of unused literal
+ponyc/00169
+  3: Cannot infer type of unused literal
+ponyc/00170
+ponyc/00171
+ponyc/00172
+ponyc/00173
+ponyc/00174
+ponyc/00175
+  8: unreachable code
+ponyc/00176
+  3: a condition can't be an expression that jumps away with no value
+ponyc/00177
+  3: a condition can't be an expression that jumps away with no value
+ponyc/00178
+  3: a condition can't be an expression that jumps away with no value
+ponyc/00179
+  3: a recover operand can't be an expression that jumps away with no value
+ponyc/00180
+  3: a match operand can't be an expression that jumps away with no value
+ponyc/00181
+  4: a match operand can't be an expression that jumps away with no value
+ponyc/00182
+  3: a match guard can't be an expression that jumps away with no value
+ponyc/00183
+  4: an argument can't be an expression that jumps away with no value
+ponyc/00184
+  4: an argument can't be an expression that jumps away with no value
+ponyc/00185
+  5: an argument can't be an expression that jumps away with no value
+ponyc/00186
+  3: a receiver can't be an expression that jumps away with no value
+ponyc/00187
+  3: a receiver can't be an expression that jumps away with no value
+ponyc/00188
+  3: a cast operand can't be an expression that jumps away with no value
+ponyc/00189
+  3: an operand of an identity comparison can't be an expression that jumps away with no value
+ponyc/00190
+  3: an operand of an identity comparison can't be an expression that jumps away with no value
+ponyc/00191
+  4: an argument can't be an expression that jumps away with no value
+ponyc/00192
+  4: an argument can't be an expression that jumps away with no value
+ponyc/00193
+  3: a receiver can't be an expression that jumps away with no value
+ponyc/00194
+  2: a default argument can't be an expression that jumps away with no value
+ponyc/00195
+  3: a lambda capture can't be an expression that jumps away with no value
+ponyc/00196
+  3: a lambda capture can't be an expression that jumps away with no value
+ponyc/00197
+  3: a tuple can't contain an expression that jumps away with no value
+ponyc/00198
+  3: a tuple can't contain an expression that jumps away with no value
+ponyc/00199
+  5: Cannot look up member abs on a literal
+ponyc/00200
+  3: could not infer literal type, no valid types found
+ponyc/00201
+ponyc/00202
+  2: could not infer literal type, no valid types found
+ponyc/00203
+ponyc/00204
+ponyc/00205
+ponyc/00206
+ponyc/00207
+ponyc/00208
+  2: could not infer literal type, no valid types found
+ponyc/00209
+  2: could not infer literal type, no valid types found
+ponyc/00210
+  1: traits and interfaces cannot be exported
+ponyc/00211
+  1: traits and interfaces cannot be exported
+ponyc/00212
+  1: generic types cannot be exported directly; export a concrete reification via a type alias
+ponyc/00213
+  1: only public types can be exported
+ponyc/00214
+  1: exported type 'Foo' has no exportable methods
+ponyc/00215
+  1: 'c_api' annotation isn't valid here
+ponyc/00216
+  5: only type aliases for a single concrete type can be exported
+ponyc/00217
+  5: only type aliases for a single concrete type can be exported
+ponyc/00218
+  1: a type alias must specify a type
+  1: exported type alias must have a target type
+ponyc/00219
+  3: type alias for \c_api\ must refer to a class, primitive, struct, or actor, not a trait
+ponyc/00220
+  3: type alias for \c_api\ must refer to a class, primitive, struct, or actor, not an interface
+ponyc/00221
+  6: function body isn't the result type
+ponyc/00222
+  4: function body isn't the result type
+ponyc/00223
+  4: can't specify ephemeral (^) in a type parameter constraint
+ponyc/00224
+  4: can't specify ephemeral (^) in a type parameter constraint
+ponyc/00225
+  8: can't specify ephemeral (^) in a type parameter constraint
+ponyc/00226
+  4: function body isn't the result type
+ponyc/00227
+  3: could not infer literal type, no valid types found
+ponyc/00228
+  3: Cannot call a literal
+ponyc/00229
+  4: lookup on a tuple must take the form _X
+ponyc/00230
+  5: couldn't find 'apply' in 'NoApply'
+ponyc/00231
+  3: Cannot call a literal
+ponyc/00232
+  4: lookup on a tuple must take the form _X
+ponyc/00233
+  5: couldn't find 'apply' in 'NoApply'
+ponyc/00234
+ponyc/00235
+ponyc/00236
+  6: the runtime_override_defaults method of the Main actor can only call functions on primitives
+ponyc/00237
+  5: the runtime_override_defaults method of the Main actor can only call functions on primitives
+ponyc/00238
+ponyc/00239
+  6: can't find definition of 'A'
+ponyc/00240
+  4: cannot write to a field in a box function
+ponyc/00241
+  4: cannot write to a field in a val function
+ponyc/00242
+  9: cannot write to a field in a box function
+ponyc/00243
+  7: cannot write to a field in a box function
+ponyc/00244
+  6: cannot write to a field in a val function
+ponyc/00245
+  6: cannot write to a field in a box function
+ponyc/00246
+ponyc/00247
+  4: actor constructor cannot specify bareness
+ponyc/00248
+  4: actor behaviour cannot specify bareness
+ponyc/00249
+  5: can't reference 'this' in a bare method
+ponyc/00250
+ponyc/00251
+  5: a bare method cannot be called on an abstract type reference
+ponyc/00252
+ponyc/00253
+  3: the partial application of a bare method cannot take arguments
+ponyc/00254
+  3: not enough type arguments
+ponyc/00255
+ponyc/00256
+ponyc/00257
+  3: a bare lambda can only have a 'val' capability
+ponyc/00258
+  3: a bare lambda can only have a 'val' capability
+ponyc/00259
+  3: a bare lambda cannot specify captures
+ponyc/00260
+  3: can't reference 'this' in a bare method
+ponyc/00261
+  3: a bare lambda cannot specify a receiver capability
+ponyc/00262
+  3: a bare lambda cannot specify type parameters
+ponyc/00263
+  3: a bare lambda cannot specify type parameters
+ponyc/00264
+ponyc/00265
+  3: right side must be a subtype of left side
+ponyc/00266
+  4: a match operand cannot have a bare type
+ponyc/00267
+  3: a bare type cannot be used as a type argument
+ponyc/00268
+  7: left side is immutable
+ponyc/00269
+  7: left side is immutable
+ponyc/00270
+ponyc/00271
+  7: receiver type is not a subtype of target type
+ponyc/00272
+  7: receiver type is not a subtype of target type
+ponyc/00273
+ponyc/00274
+ponyc/00275
+  7: receiver type is not a subtype of target type
+ponyc/00276
+  7: receiver type is not a subtype of target type
+ponyc/00277
+  8: not safe to write right side to left side
+ponyc/00278
+  8: not safe to write right side to left side
+ponyc/00279
+ponyc/00280
+  1: cannot write to a field in a box function
+ponyc/00281
+  8: receiver type is not a subtype of target type
+  8: argument not assignable to parameter
+ponyc/00282
+  8: receiver type is not a subtype of target type
+  8: argument not assignable to parameter
+ponyc/00283
+  3: right side must be a subtype of left side
+  4: right side must be a subtype of left side
+  8: receiver type is not a subtype of target type
+  8: argument not assignable to parameter
+ponyc/00284
+ponyc/00285
+ponyc/00286
+  5: right side must be a subtype of left side
+  7: right side must be a subtype of left side
+ponyc/00287
+ponyc/00288
+ponyc/00289
+  7: right side must be a subtype of left side
+  8: right side must be a subtype of left side
+ponyc/00290
+  7: right side must be a subtype of left side
+  8: right side must be a subtype of left side
+ponyc/00291
+ponyc/00292
+ponyc/00293
+ponyc/00294
+ponyc/00295
+ponyc/00296
+ponyc/00297
+ponyc/00298
+ponyc/00299
+ponyc/00300
+ponyc/00301
+ponyc/00302
+ponyc/00303
+ponyc/00304
+ponyc/00305
+ponyc/00306
+ponyc/00307
+ponyc/00308
+  3: couldn't find 'shl' in 'U128'
+  4: couldn't find 'out' in 'Env'
+  4: couldn't find 'string' in 'U128'
+ponyc/00309
+  3: couldn't find 'min_value' in 'I128'
+  4: couldn't find 'out' in 'Env'
+  4: couldn't find 'string' in 'I128'
+ponyc/00310
+  3: couldn't find 'shl' in 'U128'
+  4: couldn't find 'out' in 'Env'
+  4: couldn't find 'string' in 'U128'
+ponyc/00311
+ponyc/00312
+ponyc/00313
+ponyc/00314
+ponyc/00315
+ponyc/00316
+ponyc/00317
+  3: conflicting declarations for FFI function: declarations have an incompatible number of parameters
+ponyc/00318
+  3: conflicting calls for FFI function: parameters have incompatible types
+ponyc/00319
+  3: conflicting calls for FFI function: return values have incompatible types
+ponyc/00320
+  5: conflicting calls for FFI function: return values have incompatible types
+ponyc/00321
+  3: conflicting calls for FFI function: return values have incompatible types
+ponyc/00322
+  4: cannot use 'Main_Dispatch' as an FFI name: name is already in use by the internal ABI
+ponyc/00323
+  4: cannot use 'Main_Desc' as an FFI name: name is already in use by the internal ABI
+ponyc/00324
+ponyc/00325
+ponyc/00326
+ponyc/00327
+ponyc/00328
+ponyc/00329
+ponyc/00330
+ponyc/00331
+  1: cdefine: requires a macro name
+ponyc/00332
+  1: cdefine: requires a macro name
+ponyc/00333
+  1: cincludedir: requires a path
+ponyc/00334
+  1: Use scheme cincludedir: may not have an alias
+ponyc/00335
+  1: Use scheme cdefine: may not have an alias
+ponyc/00336
+ponyc/00337
+ponyc/00338
+ponyc/00339
+ponyc/00340
+  1: this module isn't allowed to do C FFI, so its C source files can't be compiled as shims
+  1: can't load module 'shimpkg'
+ponyc/00341
+ponyc/00342
+  1: cdefine: macro name (the text before '=') must be a C identifier
+ponyc/00343
+  1: cdefine: macro name (the text before '=') must be a C identifier
+ponyc/00344
+  1: cdefine: macro name (the text before '=') must be a C identifier
+ponyc/00345
+  1: no Pony source files in module 'TOP/spec/pony-0.78.2/conformance/ponyc/00345/cshim_fixture_c_only'
+  1: can't load module 'conlypkg'
+ponyc/00346
+  3: use of undeclared identifier 'undeclared_thing'
+ponyc/00347
+ponyc/00348
+  1: cdefine:/cincludedir: in a module with no C source files
+ponyc/00349
+  1: cdefine:/cincludedir: in a module with no C source files
+ponyc/00350
+  1: output path for C shim object is too long
+ponyc/00351
+  1: cross-compiling for riscv32-unknown-linux-gnu requires --sysroot=<path>
+ponyc/00352
+  1: can't use '_' as a type name
+ponyc/00353
+  1: can't use '_' as a type name
+ponyc/00354
+ponyc/00355
+ponyc/00356
+ponyc/00357
+  3: can't read from '_'
+ponyc/00358
+  3: can't read from '_'
+ponyc/00359
+  3: can't read from '_'
+ponyc/00360
+ponyc/00361
+  3: capture types cannot be inferred, please specify type of _
+ponyc/00362
+ponyc/00363
+  3: can't read from '_'
+ponyc/00364
+  7: can't read from '_'
+ponyc/00365
+  3: can't read from '_'
+ponyc/00366
+  3: can't have a case with `_` only, use an else clause
+ponyc/00367
+  3: An FFI call needs a declaration
+ponyc/00368
+ponyc/00369
+  1: FFI functions must specify a single return type
+ponyc/00370
+  4: FFI functions must specify a single return type
+ponyc/00371
+ponyc/00372
+  4: argument not a assignable to parameter
+ponyc/00373
+  4: too few arguments
+ponyc/00374
+  4: too many arguments
+ponyc/00375
+ponyc/00376
+ponyc/00377
+  4: argument not a assignable to parameter
+ponyc/00378
+ponyc/00379
+ponyc/00380
+ponyc/00381
+ponyc/00382
+  1: ... must be the last parameter
+ponyc/00383
+  5: argument not a assignable to parameter
+ponyc/00384
+  1: NullablePointer[(U64 val, U64 val)] ref is not allowed: the type argument to NullablePointer must be a struct
+  2: NullablePointer[P1 val] ref is not allowed: the type argument to NullablePointer must be a struct
+ponyc/00385
+  1: Partial FFI is no longer supported. 'pony_error()' has been removed, so an FFI declaration can no longer be partial. Remove the '?'.
+ponyc/00386
+  4: Partial FFI is no longer supported. 'pony_error()' has been removed, so an FFI call can no longer be partial. Remove the '?'.
+ponyc/00387
+  1: Partial FFI is no longer supported. 'pony_error()' has been removed, so an FFI declaration can no longer be partial. Remove the '?'.
+  4: Partial FFI is no longer supported. 'pony_error()' has been removed, so an FFI call can no longer be partial. Remove the '?'.
+ponyc/00388
+ponyc/00389
+ponyc/00390
+  3: _final cannot create actors or send messages
+ponyc/00391
+  3: _final cannot create actors or send messages
+ponyc/00392
+  3: _final cannot create actors or send messages
+ponyc/00393
+  5: _final cannot create actors or send messages
+ponyc/00394
+  5: _final cannot create actors or send messages
+ponyc/00395
+  5: _final cannot create actors or send messages
+ponyc/00396
+  5: _final cannot create actors or send messages
+ponyc/00397
+ponyc/00398
+  16: _final cannot create actors or send messages
+ponyc/00399
+  3: can't lookup a _final function
+ponyc/00400
+  3: can't lookup an _init function on a primitive
+ponyc/00401
+  3: Local variable a is not assigned a value in all code paths
+ponyc/00402
+  9: this parameter must be sendable (iso, val or tag)
+ponyc/00403
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00404
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00405
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00406
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00407
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00408
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00409
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00410
+  2: constraint contains a tuple; tuple types can't be used as type constraints
+ponyc/00411
+ponyc/00412
+  11: couldn't find 'c' in 'T'
+ponyc/00413
+ponyc/00414
+  10: receiver type is not a subtype of target type
+ponyc/00415
+  7: the subtype in an iftype condition must be a type parameter or a tuple of type parameters
+ponyc/00416
+ponyc/00417
+  9: iftype subtype is a tuple but supertype isn't
+ponyc/00418
+  9: the subtype and the supertype in an iftype condition must have the same cardinality
+ponyc/00419
+ponyc/00420
+ponyc/00421
+ponyc/00422
+ponyc/00423
+ponyc/00424
+ponyc/00425
+ponyc/00426
+ponyc/00427
+ponyc/00428
+ponyc/00429
+  11: couldn't find 'hello' in 'A'
+ponyc/00430
+  5: type parameter 'A' can't appear directly in its own constraint
+ponyc/00431
+  4: type parameter 'A' can't appear directly in its own constraint
+ponyc/00432
+  5: type parameter 'A' can't appear directly in its own constraint
+ponyc/00433
+  4: type parameter 'A' can't appear directly in its own constraint
+ponyc/00434
+  5: type parameter 'A' can't appear directly in its own constraint
+ponyc/00435
+  5: type parameter 'A' can't appear directly in its own constraint
+ponyc/00436
+ponyc/00437
+ponyc/00438
+ponyc/00439
+ponyc/00440
+ponyc/00441
+ponyc/00442
+ponyc/00443
+ponyc/00444
+ponyc/00445
+ponyc/00446
+ponyc/00447
+ponyc/00448
+  5: function body isn't the result type
+ponyc/00449
+ponyc/00450
+ponyc/00451
+  6: returned value isn't the return type
+ponyc/00452
+ponyc/00453
+ponyc/00454
+  6: function body isn't the result type
+ponyc/00455
+ponyc/00456
+ponyc/00457
+ponyc/00458
+ponyc/00459
+  3: function body isn't the result type
+ponyc/00460
+ponyc/00461
+ponyc/00462
+ponyc/00463
+ponyc/00464
+ponyc/00465
+ponyc/00466
+  4: value missing for lambda expression capture (cannot specify type without value)
+ponyc/00467
+ponyc/00468
+  4: this parameter must be sendable (iso, val or tag)
+ponyc/00469
+  4: this parameter must be sendable (iso, val or tag)
+ponyc/00470
+ponyc/00471
+ponyc/00472
+ponyc/00473
+ponyc/00474
+ponyc/00475
+  4: this parameter must be sendable (iso, val or tag)
+ponyc/00476
+  5: Operator precedence is not supported. Parentheses required.
+ponyc/00477
+ponyc/00478
+ponyc/00479
+ponyc/00480
+ponyc/00481
+ponyc/00482
+ponyc/00483
+ponyc/00484
+ponyc/00485
+ponyc/00486
+ponyc/00487
+ponyc/00488
+ponyc/00489
+ponyc/00490
+ponyc/00491
+  6: a lambda parameter must specify a type or be inferable from context
+ponyc/00492
+ponyc/00493
+  5: can't use an undefined variable in an expression
+ponyc/00494
+  5: can't use an undefined variable in an expression
+ponyc/00495
+  5: can't use an undefined variable in an expression
+ponyc/00496
+ponyc/00497
+ponyc/00498
+ponyc/00499
+ponyc/00500
+ponyc/00501
+ponyc/00502
+ponyc/00503
+ponyc/00504
+ponyc/00505
+ponyc/00506
+  7: receiver type is not a subtype of target type
+ponyc/00507
+  5: can't read a field through Foo tagthis
+ponyc/00508
+  5: can't read a field through Foo tagthis
+ponyc/00509
+  7: can't read a field through Foo tagthis
+  8: can't find declaration of '_data'
+ponyc/00510
+  3: Cannot infer type of operands
+ponyc/00511
+  3: Cannot infer type of operands
+ponyc/00512
+  3: Cannot infer type of operands
+ponyc/00513
+  2: could not infer literal type, no valid types found
+ponyc/00514
+  2: could not infer literal type, no valid types found
+ponyc/00515
+  2: couldn't find 'op_and' in 'F32'
+ponyc/00516
+  2: couldn't find 'op_and' in 'F32'
+ponyc/00517
+  2: Cannot infer operand type
+ponyc/00518
+  3: could not infer literal type, no valid types found
+ponyc/00519
+  3: could not infer literal type, ambiguous union
+ponyc/00520
+  3: could not infer literal type, ambiguous union
+ponyc/00521
+  3: could not infer literal type, no valid types found
+ponyc/00522
+  3: could not infer literal type, no valid types found
+ponyc/00523
+  2: could not infer literal type, no valid types found
+ponyc/00524
+  2: could not infer literal type, ambiguous union
+ponyc/00525
+  2: could not infer literal type, no valid types found
+ponyc/00526
+ponyc/00527
+  3: cannot infer type for literal match expression
+ponyc/00528
+  3: match is exhaustive, the else clause is unreachable
+  7: could not infer literal type, no valid types found
+ponyc/00529
+  2: Cannot infer type of unused literal
+ponyc/00530
+  7: expected else clause after else
+ponyc/00531
+  5: expected while body after do
+ponyc/00532
+  3: can't do partial application on a literal number
+ponyc/00533
+ponyc/00534
+ponyc/00535
+ponyc/00536
+ponyc/00537
+ponyc/00538
+ponyc/00539
+ponyc/00540
+ponyc/00541
+ponyc/00542
+ponyc/00543
+ponyc/00544
+ponyc/00545
+ponyc/00546
+ponyc/00547
+ponyc/00548
+ponyc/00549
+ponyc/00550
+ponyc/00551
+ponyc/00552
+ponyc/00553
+ponyc/00554
+ponyc/00555
+ponyc/00556
+ponyc/00557
+ponyc/00558
+ponyc/00559
+ponyc/00560
+ponyc/00561
+ponyc/00562
+ponyc/00563
+ponyc/00564
+ponyc/00565
+ponyc/00566
+ponyc/00567
+ponyc/00568
+  3: match is exhaustive, the else clause is unreachable
+ponyc/00569
+ponyc/00570
+ponyc/00571
+ponyc/00572
+ponyc/00573
+ponyc/00574
+ponyc/00575
+ponyc/00576
+ponyc/00577
+  1: Literal value is out of range for type (U8)
+ponyc/00578
+ponyc/00579
+  1: Literal value is out of range for type (I8)
+ponyc/00580
+ponyc/00581
+  1: Literal value is out of range for type (I8)
+ponyc/00582
+ponyc/00583
+  1: Literal value is out of range for type (U16)
+ponyc/00584
+ponyc/00585
+  1: Literal value is out of range for type (I16)
+ponyc/00586
+ponyc/00587
+  1: Literal value is out of range for type (I16)
+ponyc/00588
+ponyc/00589
+  1: Literal value is out of range for type (U32)
+ponyc/00590
+ponyc/00591
+  1: Literal value is out of range for type (I32)
+ponyc/00592
+ponyc/00593
+  1: Literal value is out of range for type (I32)
+ponyc/00594
+ponyc/00595
+  1: Literal value is out of range for type (U64)
+ponyc/00596
+ponyc/00597
+  1: Literal value is out of range for type (I64)
+ponyc/00598
+ponyc/00599
+  1: Literal value is out of range for type (I64)
+ponyc/00600
+ponyc/00601
+  1: overflow in numeric literal
+ponyc/00602
+ponyc/00603
+  1: Literal value is out of range for type (I128)
+ponyc/00604
+ponyc/00605
+  1: Literal value is out of range for type (I128)
+ponyc/00606
+  3: can't destructure a union using assignment, use pattern matching instead
+ponyc/00607
+  3: can't destructure a union using assignment, use pattern matching instead
+ponyc/00608
+ponyc/00609
+ponyc/00610
+ponyc/00611
+ponyc/00612
+ponyc/00613
+ponyc/00614
+ponyc/00615
+ponyc/00616
+ponyc/00617
+ponyc/00618
+ponyc/00619
+ponyc/00620
+ponyc/00621
+ponyc/00622
+ponyc/00623
+ponyc/00624
+ponyc/00625
+ponyc/00626
+ponyc/00627
+ponyc/00628
+ponyc/00629
+ponyc/00630
+ponyc/00631
+ponyc/00632
+ponyc/00633
+ponyc/00634
+ponyc/00635
+ponyc/00636
+ponyc/00637
+ponyc/00638
+ponyc/00639
+ponyc/00640
+ponyc/00641
+ponyc/00642
+ponyc/00643
+ponyc/00644
+ponyc/00645
+ponyc/00646
+ponyc/00647
+ponyc/00648
+ponyc/00649
+ponyc/00650
+ponyc/00651
+ponyc/00652
+ponyc/00653
+ponyc/00654
+ponyc/00655
+ponyc/00656
+ponyc/00657
+ponyc/00658
+ponyc/00659
+ponyc/00660
+ponyc/00661
+ponyc/00662
+ponyc/00663
+ponyc/00664
+ponyc/00665
+ponyc/00666
+ponyc/00667
+ponyc/00668
+ponyc/00669
+ponyc/00670
+ponyc/00671
+ponyc/00672
+ponyc/00673
+ponyc/00674
+ponyc/00675
+ponyc/00676
+ponyc/00677
+ponyc/00678
+ponyc/00679
+ponyc/00680
+ponyc/00681
+ponyc/00682
+ponyc/00683
+ponyc/00684
+ponyc/00685
+ponyc/00686
+ponyc/00687
+ponyc/00688
+ponyc/00689
+ponyc/00690
+ponyc/00691
+  1: a 'noalloc' annotation can only appear on a method declaration
+ponyc/00692
+  5: a 'noalloc' method cannot contain an FFI call
+ponyc/00693
+ponyc/00694
+  3: a 'noalloc' method cannot call a bare lambda
+ponyc/00695
+ponyc/00696
+  2: a 'noalloc' annotation cannot appear on an interface method
+ponyc/00697
+ponyc/00698
+ponyc/00699
+  6: a 'noalloc' method cannot make a virtual call to a non-'noalloc' method
+ponyc/00700
+ponyc/00701
+ponyc/00702
+  6: a 'noalloc' method cannot make a virtual call to a non-'noalloc' method
+ponyc/00703
+  6: a 'noalloc' method cannot make a virtual call to a non-'noalloc' method
+ponyc/00704
+ponyc/00705
+ponyc/00706
+ponyc/00707
+ponyc/00708
+ponyc/00709
+ponyc/00710
+ponyc/00711
+  5: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00712
+  6: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00713
+  8: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00714
+  5: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00715
+  9: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00716
+  7: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00717
+  10: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00718
+ponyc/00719
+ponyc/00720
+ponyc/00721
+ponyc/00722
+ponyc/00723
+ponyc/00724
+ponyc/00725
+  1: no code found
+ponyc/00726
+ponyc/00727
+ponyc/00728
+ponyc/00729
+ponyc/00730
+ponyc/00731
+  1: actor cannot specify default capability
+ponyc/00732
+  1: generic actor cannot specify C api
+ponyc/00733
+  1: actor name cannot be "_"
+ponyc/00734
+ponyc/00735
+ponyc/00736
+  1: Main must be an actor
+ponyc/00737
+  1: class behaviours are not allowed
+ponyc/00738
+  1: class cannot specify C api
+ponyc/00739
+  1: class name cannot be "_"
+ponyc/00740
+ponyc/00741
+ponyc/00742
+  1: Main must be an actor
+ponyc/00743
+  1: Can't have fields in primitive
+ponyc/00744
+  1: primitive cannot specify default capability
+ponyc/00745
+  1: primitive behaviours are not allowed
+ponyc/00746
+  1: primitive cannot specify C api
+ponyc/00747
+  1: primitive name cannot be "_"
+ponyc/00748
+ponyc/00749
+ponyc/00750
+  1: Main must be an actor
+ponyc/00751
+  1: Can't have fields in trait
+ponyc/00752
+  1: trait constructor cannot specify body
+ponyc/00753
+  1: trait cannot specify C api
+ponyc/00754
+  1: trait name cannot be "_"
+ponyc/00755
+ponyc/00756
+ponyc/00757
+  1: Main must be an actor
+ponyc/00758
+  1: Can't have fields in interface
+ponyc/00759
+  1: interface constructor cannot specify body
+ponyc/00760
+  1: interface cannot specify C api
+ponyc/00761
+  1: interface name cannot be "_"
+ponyc/00762
+ponyc/00763
+  1: a type alias must specify a type
+ponyc/00764
+  1: type alias name cannot be "_"
+ponyc/00765
+ponyc/00766
+ponyc/00767
+  1: unexpected token ref after type, interface, trait, primitive, class or actor definition
+ponyc/00768
+ponyc/00769
+ponyc/00770
+  1: class function must specify body
+ponyc/00771
+  1: expected method name after capability
+ponyc/00772
+  1: expected method name after capability
+ponyc/00773
+  1: expected method name after capability
+ponyc/00774
+  1: expected method name after capability
+ponyc/00775
+  1: method name cannot be "_"
+ponyc/00776
+ponyc/00777
+  1: actor behaviour cannot specify receiver capability
+ponyc/00778
+  1: ... may only appear in FFI declarations
+ponyc/00779
+  1: actor behaviour cannot specify return type
+ponyc/00780
+  1: actor behaviour cannot specify ?
+ponyc/00781
+  1: actor behaviour must specify body
+ponyc/00782
+ponyc/00783
+ponyc/00784
+  1: expected method name after capability
+ponyc/00785
+  1: expected method name after capability
+ponyc/00786
+  1: method name cannot be "_"
+ponyc/00787
+ponyc/00788
+ponyc/00789
+  1: primitive constructor cannot specify receiver capability
+ponyc/00790
+  1: actor constructor cannot specify receiver capability
+ponyc/00791
+  1: ... may only appear in FFI declarations
+ponyc/00792
+  1: class constructor cannot specify return type
+ponyc/00793
+  1: actor constructor cannot specify ?
+ponyc/00794
+  1: class constructor must specify body
+ponyc/00795
+  1: method name cannot be "_"
+ponyc/00796
+  1: unexpected token 1 after type, interface, trait, primitive, class or actor definition
+ponyc/00797
+  1: expected method body after =>
+ponyc/00798
+  1: expected mandatory type declaration on field after bar
+ponyc/00799
+ponyc/00800
+  1: expected mandatory type declaration on field after bar
+ponyc/00801
+  1: field name cannot be "_"
+ponyc/00802
+ponyc/00803
+  3: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00804
+  3: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00805
+  3: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/00806
+  2: can't specify a capability in a provides type
+ponyc/00807
+ponyc/00808
+ponyc/00809
+  1: unexpected token use after type, interface, trait, primitive, class or actor definition
+ponyc/00810
+  1: expected return type after foo
+ponyc/00811
+  1: FFI functions must specify a single return type
+ponyc/00812
+  1: FFIs parameters cannot have default values
+ponyc/00813
+  1: ... must be the last parameter
+ponyc/00814
+ponyc/00815
+ponyc/00816
+  1: Operator precedence is not supported. Parentheses required.
+  1: Operator precedence is not supported. Parentheses required.
+ponyc/00817
+ponyc/00818
+  1: "linux" is not a valid user build flag
+ponyc/00819
+  1: "LINUX" is not a valid user build flag
+ponyc/00820
+  1: "ndebug" is not a valid user build flag
+ponyc/00821
+  1: "NDEBUG" is not a valid user build flag
+ponyc/00822
+ponyc/00823
+  1: "wombat" is not a valid platform flag
+ponyc/00824
+ponyc/00825
+  1: "WINDOWS" is not a valid platform flag
+ponyc/00826
+  1: module name cannot be "_"
+ponyc/00827
+ponyc/00828
+ponyc/00829
+  5: a compile intrinsic must be the entire body
+ponyc/00830
+  4: a compile intrinsic must be the entire body
+ponyc/00831
+  3: a compile intrinsic must be the entire body
+ponyc/00832
+  3: a compile intrinsic must be the entire body
+ponyc/00833
+  4: a compile intrinsic must be a method body
+ponyc/00834
+ponyc/00835
+  4: a compile error must have a string literal reason for the error
+ponyc/00836
+  4: a compile error must have a string literal reason for the error
+ponyc/00837
+  5: a compile error must be the entire ifdef clause
+ponyc/00838
+  4: a compile error must be the entire ifdef clause
+ponyc/00839
+ponyc/00840
+  3: a compile error must be in an ifdef
+ponyc/00841
+  5: Use a semi colon to separate expressions on the same line
+ponyc/00842
+  3: Use a semi colon to separate expressions on the same line
+ponyc/00843
+ponyc/00844
+ponyc/00845
+  3: Unexpected semicolon, only use to separate expressions on the same line
+ponyc/00846
+  3: Use a semi colon to separate expressions on the same line
+ponyc/00847
+ponyc/00848
+  3: unexpected token ; after type, interface, trait, primitive, class or actor definition
+ponyc/00849
+  3: unexpected token ; after type, interface, trait, primitive, class or actor definition
+ponyc/00850
+  3: unterminated while loop
+ponyc/00851
+  3: unterminated try expression
+ponyc/00852
+ponyc/00853
+  3: unterminated match expression
+ponyc/00854
+  4: expected variable type after :
+ponyc/00855
+  4: expected variable type after :
+ponyc/00856
+  5: reached the maximum type instantiation depth of 128 during reachability analysis. This usually means a generic function or type instantiates itself with an ever-growing type argument; infinitely recursive generic types are not supported
+ponyc/00857
+  8: reached the maximum type instantiation depth of 128 during reachability analysis. This usually means a generic function or type instantiates itself with an ever-growing type argument; infinitely recursive generic types are not supported
+ponyc/00858
+ponyc/00859
+ponyc/00860
+ponyc/00861
+ponyc/00862
+ponyc/00863
+ponyc/00864
+ponyc/00865
+  5: can't recover to this capability
+ponyc/00866
+  5: can't recover to this capability
+ponyc/00867
+  7: argument not assignable to parameter
+ponyc/00868
+ponyc/00869
+ponyc/00870
+  7: argument not assignable to parameter
+ponyc/00871
+ponyc/00872
+ponyc/00873
+  6: argument not assignable to parameter
+ponyc/00874
+ponyc/00875
+ponyc/00876
+ponyc/00877
+ponyc/00878
+ponyc/00879
+ponyc/00880
+ponyc/00881
+  7: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00882
+  5: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00883
+  7: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00884
+  7: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00885
+  7: can't assign to field of non-sendable object inside of a recover expression
+  7: left side must be something that can be assigned to
+ponyc/00886
+  7: can't read a field through Class tagthis
+ponyc/00887
+  8: can't read a field through Class tag
+ponyc/00888
+  7: can't read a field through Class tag
+ponyc/00889
+ponyc/00890
+ponyc/00891
+ponyc/00892
+  8: can't call method on non-sendable object inside of a recover expression
+ponyc/00893
+  7: can't call method on non-sendable object inside of a recover expression
+ponyc/00894
+  5: can't access a non-sendable local defined outside of a recover expression from within that recover epression
+  5: left side must be something that can be assigned to
+ponyc/00895
+ponyc/00896
+  7: can't access a non-sendable local defined outside of a recover expression from within that recover epression
+  7: left side must be something that can be assigned to
+ponyc/00897
+ponyc/00898
+ponyc/00899
+  6: can't access non-sendable field of non-sendable object inside of a recover expression
+  6: left side must be something that can be assigned to
+ponyc/00900
+ponyc/00901
+  3: receiver type is not a subtype of target type
+ponyc/00902
+  3: can't recover to this capability
+ponyc/00903
+ponyc/00904
+  3: can't recover to this capability
+ponyc/00905
+ponyc/00906
+  3: can't recover to this capability
+ponyc/00907
+  3: can't recover to this capability
+ponyc/00908
+ponyc/00909
+  3: can't recover to this capability
+ponyc/00910
+  9: receiver type is not a subtype of target type
+ponyc/00911
+ponyc/00912
+  10: receiver type is not a subtype of target type
+ponyc/00913
+  10: receiver type is not a subtype of target type
+ponyc/00914
+ponyc/00915
+ponyc/00916
+ponyc/00917
+ponyc/00918
+ponyc/00919
+ponyc/00920
+ponyc/00921
+ponyc/00922
+ponyc/00923
+  4: argument not assignable to parameter
+ponyc/00924
+  4: right side must be a subtype of left side
+ponyc/00925
+  5: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00926
+  5: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00927
+  5: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00928
+ponyc/00929
+ponyc/00930
+ponyc/00931
+  6: can't access non-sendable field of non-sendable object inside of a recover expression
+ponyc/00932
+  3: right side must be a subtype of left side
+ponyc/00933
+ponyc/00934
+ponyc/00935
+ponyc/00936
+ponyc/00937
+ponyc/00938
+ponyc/00939
+ponyc/00940
+ponyc/00941
+ponyc/00942
+ponyc/00943
+ponyc/00944
+ponyc/00945
+ponyc/00946
+ponyc/00947
+ponyc/00948
+ponyc/00949
+ponyc/00950
+ponyc/00951
+ponyc/00952
+ponyc/00953
+ponyc/00954
+ponyc/00955
+ponyc/00956
+ponyc/00957
+ponyc/00958
+ponyc/00959
+ponyc/00960
+ponyc/00961
+ponyc/00962
+ponyc/00963
+  7: argument not assignable to parameter
+ponyc/00964
+  7: argument not assignable to parameter
+ponyc/00965
+ponyc/00966
+ponyc/00967
+  8: argument not assignable to parameter
+ponyc/00968
+ponyc/00969
+  4: can't use a consumed 'this' in an expression
+ponyc/00970
+ponyc/00971
+  5: can't reassign to a let local
+  5: left side must be something that can be assigned to
+ponyc/00972
+  8: can't consume a let or embed field
+ponyc/00973
+ponyc/00974
+  8: can't use a consumed local or field in an expression
+  8: consume must take 'this', a local, or a parameter
+ponyc/00975
+ponyc/00976
+  8: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/00977
+ponyc/00978
+  8: can't consume a let or embed field
+ponyc/00979
+ponyc/00980
+  7: can't reassign to a consumed identifier in a try expression unless it is reassigned in the same expression
+  7: left side must be something that can be assigned to
+ponyc/00981
+  9: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/00982
+  7: identifier 'c' is consumed when the loop exits
+ponyc/00983
+  7: can't consume from an outer scope in a loop condition
+ponyc/00984
+  12: can't find declaration of 'c1'
+  13: can't find declaration of 'c2'
+  14: can't find declaration of 'c3'
+ponyc/00985
+  7: identifier 'c' is consumed when the loop exits
+ponyc/00986
+  7: can't consume from an outer scope in a loop condition
+ponyc/00987
+  14: can't find declaration of 'c1'
+  15: can't find declaration of 'c2'
+  16: can't find declaration of 'c3'
+ponyc/00988
+  5: the left side is undefined but its value is used
+ponyc/00989
+ponyc/00990
+  8: can't use an undefined variable in an expression
+ponyc/00991
+ponyc/00992
+ponyc/00993
+  10: can't use a consumed local or field in an expression
+ponyc/00994
+  12: can't use a consumed local or field in an expression
+ponyc/00995
+  14: can't use a consumed local or field in an expression
+ponyc/00996
+  12: can't use a consumed local or field in an expression
+ponyc/00997
+  14: can't use a consumed local or field in an expression
+ponyc/00998
+  12: can't use a consumed local or field in an expression
+ponyc/00999
+  14: can't use a consumed local or field in an expression
+ponyc/01000
+  12: can't use a consumed local or field in an expression
+ponyc/01001
+  14: can't use a consumed local or field in an expression
+ponyc/01002
+  11: can't use a consumed local or field in an expression
+ponyc/01003
+  13: can't use a consumed local or field in an expression
+ponyc/01004
+  11: can't use a consumed local or field in an expression
+ponyc/01005
+  13: can't use a consumed local or field in an expression
+ponyc/01006
+  10: can't use a consumed local or field in an expression
+ponyc/01007
+  12: can't use a consumed local or field in an expression
+ponyc/01008
+  4: Consume expressions must specify an identifier or field
+ponyc/01009
+  5: Consume expressions must specify an identifier or field
+ponyc/01010
+  5: can't use a consumed local or field in an expression
+  5: consume must take 'this', a local, or a parameter
+ponyc/01011
+  5: You can't consume an expression that isn't local. More specifically, you can only consume a local variable (a single lowercase identifier, with no dots) or a field of this (this followed by a dot and a single lowercase identifier).
+  5: consuming a field is only allowed if it is reassigned in the same expression
+  5: You can't consume an expression that isn't local. More specifically, you can only consume a local variable (a single lowercase identifier, with no dots) or a field of this (this followed by a dot and a single lowercase identifier).
+  5: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01012
+ponyc/01013
+ponyc/01014
+ponyc/01015
+  10: can't use a consumed local or field in an expression
+  10: consume must take 'this', a local, or a parameter
+ponyc/01016
+ponyc/01017
+ponyc/01018
+ponyc/01019
+ponyc/01020
+ponyc/01021
+  12: can't use a consumed local or field in an expression
+  12: consume must take 'this', a local, or a parameter
+ponyc/01022
+ponyc/01023
+ponyc/01024
+ponyc/01025
+  12: can't use a consumed local or field in an expression
+  12: consume must take 'this', a local, or a parameter
+ponyc/01026
+  12: can't use a consumed local or field in an expression
+  12: consume must take 'this', a local, or a parameter
+ponyc/01027
+  10: can't use a consumed local or field in an expression
+  10: consume must take 'this', a local, or a parameter
+ponyc/01028
+ponyc/01029
+ponyc/01030
+ponyc/01031
+ponyc/01032
+ponyc/01033
+ponyc/01034
+ponyc/01035
+ponyc/01036
+ponyc/01037
+ponyc/01038
+ponyc/01039
+ponyc/01040
+ponyc/01041
+ponyc/01042
+ponyc/01043
+ponyc/01044
+  4: can't reuse name 'bar'
+ponyc/01045
+ponyc/01046
+ponyc/01047
+ponyc/01048
+  1: can't reuse name 'foo'
+ponyc/01049
+  1: can't mix method kinds in overloaded 'foo'
+  4: class behaviours are not allowed
+ponyc/01050
+  1: duplicate default for overloaded 'foo'
+ponyc/01051
+ponyc/01052
+ponyc/01053
+  1: can't mix method kinds in overloaded 'foo'
+  3: class behaviours are not allowed
+ponyc/01054
+  1: overloaded 'foo' has no default method (without a guard)
+ponyc/01055
+  3: the subtype in an iftype guard must be a type parameter or a tuple of type parameters
+ponyc/01056
+  3: the subtype in an iftype guard is a tuple but the supertype is not
+ponyc/01057
+  3: the subtype and the supertype in an iftype guard must have the same cardinality
+ponyc/01058
+  3: the subtype in an iftype guard must be a type parameter or a tuple of type parameters
+ponyc/01059
+ponyc/01060
+ponyc/01061
+ponyc/01062
+  3: all branches of an 'or' guard must constrain the same type parameter
+ponyc/01063
+ponyc/01064
+ponyc/01065
+  1: no Pony source files in module 'TOP/spec/pony-0.78.2/conformance/ponyc/01065/source_test_empty_pkg'
+  1: can't load module 'source_test_empty_pkg'
+ponyc/01066
+ponyc/01067
+ponyc/01068
+ponyc/01069
+ponyc/01070
+  3: Invalid type for field of assignment: A iso^
+ponyc/01071
+  3: Invalid type for field of assignment: (A ref & A val)
+ponyc/01072
+  3: Invalid type for field of assignment: A iso^
+ponyc/01073
+  3: Invalid type for field of assignment: A iso^
+ponyc/01074
+  4: Invalid type for field of assignment: (A ref & A val)
+ponyc/01075
+  4: Invalid type for field of assignment: (A ref & A val)
+ponyc/01076
+  4: Invalid type for field of assignment: A trn^
+ponyc/01077
+  4: Invalid type for field of assignment: A trn^
+ponyc/01078
+  4: Invalid type for field of assignment: A iso^
+ponyc/01079
+  4: Invalid type for field of assignment: A iso^
+ponyc/01080
+  5: illegal type for parameter
+ponyc/01081
+  5: illegal type for parameter
+ponyc/01082
+ponyc/01083
+ponyc/01084
+ponyc/01085
+ponyc/01086
+ponyc/01087
+ponyc/01088
+ponyc/01089
+ponyc/01090
+ponyc/01091
+  2: expected mandatory type declaration on parameter after x
+ponyc/01092
+  2: expected mandatory type declaration on parameter after x
+ponyc/01093
+  2: expected mandatory type declaration on parameter after x
+ponyc/01094
+  2: unexpected character $
+ponyc/01095
+  2: unexpected character $
+ponyc/01096
+  2: unexpected character $
+ponyc/01097
+  2: parameter name "__" cannot start with underscores
+ponyc/01098
+  2: parameter name "__" cannot start with underscores
+ponyc/01099
+  2: parameter name "__" cannot start with underscores
+ponyc/01100
+  2: parameter name "_x" cannot start with underscores
+ponyc/01101
+  2: parameter name "_x" cannot start with underscores
+ponyc/01102
+  2: parameter name "_x" cannot start with underscores
+ponyc/01103
+  2: parameter name "_x" cannot start with underscores
+ponyc/01104
+  2: parameter name "_x" cannot start with underscores
+ponyc/01105
+  2: parameter name "_x" cannot start with underscores
+ponyc/01106
+ponyc/01107
+  2: expected mandatory type declaration on parameter after x
+ponyc/01108
+ponyc/01109
+  2: expected ) after parameters
+ponyc/01110
+ponyc/01111
+ponyc/01112
+ponyc/01113
+ponyc/01114
+ponyc/01115
+ponyc/01116
+ponyc/01117
+ponyc/01118
+  4: match captures may not be declared with `var`, use `let`
+ponyc/01119
+  4: capture types cannot be inferred, please specify type of x
+ponyc/01120
+  4: can't capture a tuple, change this into a tuple of capture expressions
+ponyc/01121
+ponyc/01122
+  1: use guard condition will never be true
+ponyc/01123
+ponyc/01124
+  4: ifdef condition will never be true
+ponyc/01125
+  4: ifdef condition is always true
+ponyc/01126
+  5: ifdef condition will never be true
+ponyc/01127
+  5: ifdef condition is always true
+ponyc/01128
+ponyc/01129
+  5: receiver type is not a subtype of target type
+ponyc/01130
+  3: can't do partial application of a field
+ponyc/01131
+  5: can't do partial application of a tuple element
+ponyc/01132
+ponyc/01133
+ponyc/01134
+ponyc/01135
+ponyc/01136
+  8: this parameter must be sendable (iso, val or tag)
+ponyc/01137
+ponyc/01138
+ponyc/01139
+ponyc/01140
+ponyc/01141
+ponyc/01142
+ponyc/01143
+ponyc/01144
+ponyc/01145
+ponyc/01146
+ponyc/01147
+  5: a bare method cannot be called on an abstract type reference
+ponyc/01148
+ponyc/01149
+ponyc/01150
+ponyc/01151
+ponyc/01152
+  5: function body isn't the result type
+ponyc/01153
+  5: function body isn't the result type
+ponyc/01154
+ponyc/01155
+  5: function body isn't the result type
+ponyc/01156
+ponyc/01157
+ponyc/01158
+ponyc/01159
+  3: function body isn't the result type
+ponyc/01160
+  5: function body isn't the result type
+ponyc/01161
+ponyc/01162
+  5: function body isn't the result type
+ponyc/01163
+  2: function body isn't the result type
+ponyc/01164
+ponyc/01165
+ponyc/01166
+  2: function body isn't the result type
+ponyc/01167
+  2: function body isn't the result type
+ponyc/01168
+ponyc/01169
+ponyc/01170
+  3: function body isn't the result type
+ponyc/01171
+  3: match is exhaustive, the else clause is unreachable
+ponyc/01172
+ponyc/01173
+ponyc/01174
+  2: function body isn't the result type
+ponyc/01175
+ponyc/01176
+ponyc/01177
+  2: function body isn't the result type
+ponyc/01178
+ponyc/01179
+ponyc/01180
+  3: match is exhaustive, the else clause is unreachable
+ponyc/01181
+ponyc/01182
+ponyc/01183
+  5: function body isn't the result type
+ponyc/01184
+  5: function body isn't the result type
+ponyc/01185
+ponyc/01186
+  5: function body isn't the result type
+ponyc/01187
+ponyc/01188
+ponyc/01189
+  3: match is exhaustive, the else clause is unreachable
+ponyc/01190
+  6: match contains unreachable cases
+ponyc/01191
+  6: match contains unreachable cases
+ponyc/01192
+ponyc/01193
+  10: function body isn't the result type
+ponyc/01194
+  11: match marked \exhaustive\ is not exhaustive
+ponyc/01195
+ponyc/01196
+ponyc/01197
+  11: match is exhaustive, the else clause is unreachable
+ponyc/01198
+  6: a member of the union type has an incompatible method signature
+  6: this pattern element doesn't support structural equality
+ponyc/01199
+  5: Cannot cast to same type
+ponyc/01200
+  6: Cannot cast to subtype
+ponyc/01201
+  6: Cannot cast to subtype
+ponyc/01202
+  3: can't read from '_'
+ponyc/01203
+  6: can't find declaration of 'aStr', did you mean '_aStr'?
+ponyc/01204
+  6: can't find declaration of 'astr', did you mean 'aStr'?
+ponyc/01205
+  3: can't find declaration of 'doit', did you mean 'doIt'?
+ponyc/01206
+  3: can't find declaration of 'doIt'
+ponyc/01207
+ponyc/01208
+  3: right side must be a subtype of left side
+ponyc/01209
+ponyc/01210
+  2: invalid provides type. Can only be interfaces, traits and intersects of those.
+ponyc/01211
+  1: traits and interfaces can't be recursive
+ponyc/01212
+  1: traits and interfaces can't be recursive
+  2: traits and interfaces can't be recursive
+  3: traits and interfaces can't be recursive
+ponyc/01213
+ponyc/01214
+  3: no body found for method 'f'
+ponyc/01215
+  7: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01216
+  6: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01217
+  5: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01218
+  7: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01219
+  5: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01220
+  5: unexpected token , after type, interface, trait, primitive, class or actor definition
+ponyc/01221
+  5: type does not implement its provides list
+ponyc/01222
+  5: type does not implement its provides list
+ponyc/01223
+ponyc/01224
+  6: type does not implement its provides list
+ponyc/01225
+ponyc/01226
+  8: type does not implement its provides list
+ponyc/01227
+ponyc/01228
+ponyc/01229
+  6: type does not implement its provides list
+ponyc/01230
+  3: no body found for method 'f'
+ponyc/01231
+  5: multiple possible bodies for method f, local disambiguation required
+ponyc/01232
+  8: multiple possible bodies for method f, local disambiguation required
+ponyc/01233
+ponyc/01234
+ponyc/01235
+  3: cannot add a behaviour (f) to a class
+ponyc/01236
+ponyc/01237
+  3: cannot add a behaviour (f) to a primitive
+ponyc/01238
+ponyc/01239
+ponyc/01240
+ponyc/01241
+ponyc/01242
+ponyc/01243
+ponyc/01244
+  8: right side must be a subtype of left side
+ponyc/01245
+  2: can't reuse name 'foo'
+ponyc/01246
+  3: can't reuse name 'x'
+ponyc/01247
+  4: can't reuse name 'apply'
+ponyc/01248
+  5: can't reuse name 'apply'
+ponyc/01249
+  5: can't reuse name 'name'
+ponyc/01250
+ponyc/01251
+ponyc/01252
+  5: local variable name "Apply" must start a-z
+ponyc/01253
+  5: can't reuse name 'apply'
+ponyc/01254
+  5: can't reuse name 'run'
+ponyc/01255
+  4: can't reuse name 'bar'
+ponyc/01256
+ponyc/01257
+ponyc/01258
+ponyc/01259
+ponyc/01260
+ponyc/01261
+ponyc/01262
+ponyc/01263
+ponyc/01264
+ponyc/01265
+ponyc/01266
+ponyc/01267
+ponyc/01268
+ponyc/01269
+ponyc/01270
+ponyc/01271
+ponyc/01272
+ponyc/01273
+ponyc/01274
+ponyc/01275
+ponyc/01276
+ponyc/01277
+ponyc/01278
+ponyc/01279
+ponyc/01280
+ponyc/01281
+ponyc/01282
+ponyc/01283
+ponyc/01284
+ponyc/01285
+ponyc/01286
+ponyc/01287
+ponyc/01288
+ponyc/01289
+ponyc/01290
+ponyc/01291
+ponyc/01292
+ponyc/01293
+ponyc/01294
+  4: type argument is outside its constraint
+ponyc/01295
+ponyc/01296
+  9: can't apply a capability to a tuple type alias
+ponyc/01297
+ponyc/01298
+ponyc/01299
+ponyc/01300
+ponyc/01301
+ponyc/01302
+  4: right side must be a subtype of left side
+ponyc/01303
+  4: right side must be a subtype of left side
+ponyc/01304
+  4: right side must be a subtype of left side
+ponyc/01305
+ponyc/01306
+  4: right side must be a subtype of left side
+ponyc/01307
+ponyc/01308
+  4: right side must be a subtype of left side
+ponyc/01309
+ponyc/01310
+ponyc/01311
+  4: can't apply a capability to a tuple type alias
+ponyc/01312
+  4: can't apply a capability to a tuple type alias
+ponyc/01313
+ponyc/01314
+ponyc/01315
+  4: right side must be a subtype of left side
+ponyc/01316
+  4: can't consume to this capability
+ponyc/01317
+  4: right side must be a subtype of left side
+ponyc/01318
+ponyc/01319
+ponyc/01320
+  14: function body isn't the result type
+ponyc/01321
+  15: tuple-of-unions subtype check exceeded the 256-alternative limit; restructure your types to reduce the number of alternatives
+  15: function body isn't the result type
+ponyc/01322
+ponyc/01323
+  5: type argument is outside its constraint
+ponyc/01324
+ponyc/01325
+ponyc/01326
+ponyc/01327
+ponyc/01328
+  3: right side must be a subtype of left side
+ponyc/01329
+ponyc/01330
+ponyc/01331
+ponyc/01332
+ponyc/01333
+  4: type argument is outside its constraint
+ponyc/01334
+  4: type argument is outside its constraint
+ponyc/01335
+  4: type argument is outside its constraint
+ponyc/01336
+  4: type argument is outside its constraint
+ponyc/01337
+  5: not enough type arguments
+ponyc/01338
+  5: could not infer the type arguments of 'foo' from this call's arguments
+ponyc/01339
+  5: the arguments give conflicting types for type parameter 'A'
+ponyc/01340
+  7: not enough type arguments
+ponyc/01341
+  5: could not infer the type arguments of 'foo' from this call's arguments
+ponyc/01342
+  5: could not infer the type arguments of 'foo' from this call's arguments
+ponyc/01343
+  5: could not infer the type arguments of 'foo' from this call's arguments
+ponyc/01344
+  5: the arguments give conflicting types for type parameter 'A'
+ponyc/01345
+  5: the arguments give conflicting types for type parameter 'A'
+ponyc/01346
+  6: the arguments give conflicting types for type parameter 'A'
+ponyc/01347
+ponyc/01348
+ponyc/01349
+ponyc/01350
+ponyc/01351
+  1: Use scheme test: may not have an alias
+ponyc/01352
+  1: Use scheme notest: not found
+ponyc/01353
+  1: Use scheme TeSt: not found
+ponyc/01354
+  1: Use scheme test: failed for foo
+ponyc/01355
+  1: Use scheme test: may not have a guard
+ponyc/01356
+ponyc/01357
+ponyc/01358
+  2: the create method of the Main actor must be a constructor
+ponyc/01359
+  2: the create constructor of the Main actor must not take type parameters
+ponyc/01360
+  2: the create constructor of the Main actor must take only a single Env parameter
+ponyc/01361
+  2: must be of type Env
+ponyc/01362
+  1: The Main actor must have a create constructor which takes only a single Env parameter
+ponyc/01363
+  2: a primitive with type parameters cannot have an _init method
+ponyc/01364
+  2: a primitive _init method must be a function
+  2: a primitive _init method must use box as the receiver capability
+  2: a primitive _init method must return None
+ponyc/01365
+  2: a primitive _init method must use box as the receiver capability
+ponyc/01366
+  2: a primitive _init method must not take type parameters
+ponyc/01367
+  2: a primitive _init method must take no parameters
+ponyc/01368
+  2: a primitive _init method must return None
+ponyc/01369
+  2: a primitive _init method cannot be a partial function
+ponyc/01370
+  2: a struct cannot have a _final method
+ponyc/01371
+  4: a struct cannot have a field with a _final method
+ponyc/01372
+  2: a primitive with type parameters cannot have a _final method
+ponyc/01373
+ponyc/01374
+  2: a _final method must be a function
+  2: a _final method must use box as the receiver capability
+ponyc/01375
+  2: a _final method must use box as the receiver capability
+ponyc/01376
+  2: a _final method must not take type parameters
+ponyc/01377
+  2: a _final method must take no parameters
+ponyc/01378
+  2: a _final method must return None
+ponyc/01379
+  2: a _final method cannot be a partial function
+ponyc/01380
+  3: try expression never results in an error
+ponyc/01381
+ponyc/01382
+ponyc/01383
+ponyc/01384
+ponyc/01385
+ponyc/01386
+ponyc/01387
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01388
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01389
+ponyc/01390
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01391
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01392
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01393
+  2: function signature is marked as partial but the function body cannot raise an error
+ponyc/01394
+ponyc/01395
+ponyc/01396
+  4: function signature is marked as partial but the function body cannot raise an error
+ponyc/01397
+ponyc/01398
+ponyc/01399
+ponyc/01400
+ponyc/01401
+ponyc/01402
+  4: call is partial but the method is not - this question mark should be removed
+ponyc/01403
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01404
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01405
+  4: call is partial but the method is not - this question mark should be removed
+ponyc/01406
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01407
+  5: call is not partial but the method is - a question mark is required after this call
+ponyc/01408
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01409
+ponyc/01410
+  2: function signature is not marked as partial but the function body can raise an error
+ponyc/01411
+  2: a behaviour must handle any potential error
+ponyc/01412
+  2: an actor constructor must handle any potential error
+ponyc/01413
+ponyc/01414
+  2: function signature is not marked as partial but the function body can raise an error
+ponyc/01415
+ponyc/01416
+  2: function signature is not marked as partial but the function body can raise an error
+ponyc/01417
+  3: call is not partial but the method is - a question mark is required after this call
+ponyc/01418
+ponyc/01419
+  3: call is not partial but the method is - a question mark is required after this call
+ponyc/01420
+  3: call is partial but the method is not - this question mark should be removed
+ponyc/01421
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01422
+ponyc/01423
+  4: call is not partial but the method is - a question mark is required after this call
+ponyc/01424
+  3: call is not partial but the method is - a question mark is required after this call
+ponyc/01425
+  4: function signature is not marked as partial but the function body can raise an error
+ponyc/01426
+ponyc/01427
+ponyc/01428
+ponyc/01429
+ponyc/01430
+ponyc/01431
+ponyc/01432
+ponyc/01433
+ponyc/01434
+  8: can't reassign to a consumed identifier in a try expression if there is a partial call involved
+ponyc/01435
+ponyc/01436
+ponyc/01437
+  6: unreachable code
+ponyc/01438
+  6: can't reassign to a consumed identifier in a try expression if there is a partial call involved
+ponyc/01439
+  7: can't reassign to a consumed identifier in a try expression if there is a partial call involved
+ponyc/01440
+ponyc/01441
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01442
+ponyc/01443
+ponyc/01444
+  7: unreachable code
+ponyc/01445
+  7: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01446
+  8: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01447
+  7: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01448
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01449
+ponyc/01450
+ponyc/01451
+  10: unreachable code
+ponyc/01452
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01453
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01454
+  10: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01455
+  10: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01456
+  14: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01457
+  15: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01458
+ponyc/01459
+  15: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01460
+ponyc/01461
+  10: can't consume let or embed fields
+ponyc/01462
+  10: can't consume let or embed fields
+ponyc/01463
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01464
+ponyc/01465
+ponyc/01466
+  9: unreachable code
+ponyc/01467
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01468
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01469
+  9: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01470
+  14: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01471
+ponyc/01472
+ponyc/01473
+  12: unreachable code
+ponyc/01474
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01475
+  13: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01476
+  12: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01477
+  12: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01478
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01479
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01480
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01481
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01482
+  17: Cannot consume parent object of a consumed field in function call tree.
+ponyc/01483
+ponyc/01484
+ponyc/01485
+  23: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01486
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01487
+ponyc/01488
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01489
+ponyc/01490
+  10: can't consume let or embed fields
+ponyc/01491
+  10: can't consume let or embed fields
+ponyc/01492
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01493
+ponyc/01494
+ponyc/01495
+  9: unreachable code
+ponyc/01496
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01497
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01498
+  9: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01499
+  14: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01500
+ponyc/01501
+ponyc/01502
+  12: unreachable code
+ponyc/01503
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01504
+  13: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01505
+  12: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01506
+  12: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01507
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01508
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01509
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01510
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01511
+  14: can't consume a let or embed field
+  14: can't assign to a let or embed definition more than once
+  14: left side must be something that can be assigned to
+ponyc/01512
+ponyc/01513
+ponyc/01514
+  23: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01515
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01516
+ponyc/01517
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01518
+ponyc/01519
+  10: can't consume let or embed fields
+ponyc/01520
+  10: can't consume let or embed fields
+ponyc/01521
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01522
+ponyc/01523
+ponyc/01524
+  9: unreachable code
+ponyc/01525
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01526
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01527
+  9: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01528
+  14: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01529
+ponyc/01530
+ponyc/01531
+  12: unreachable code
+ponyc/01532
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01533
+  13: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01534
+  12: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01535
+  12: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01536
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01537
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01538
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01539
+  18: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01540
+  14: can't consume a let or embed field
+  14: can't assign to a let or embed definition more than once
+  14: left side must be something that can be assigned to
+ponyc/01541
+ponyc/01542
+ponyc/01543
+  23: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01544
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01545
+ponyc/01546
+  24: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01547
+ponyc/01548
+  9: can't consume let or embed fields
+ponyc/01549
+  9: can't consume let or embed fields
+ponyc/01550
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01551
+ponyc/01552
+ponyc/01553
+  8: unreachable code
+ponyc/01554
+  8: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01555
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01556
+  8: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01557
+  13: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01558
+ponyc/01559
+ponyc/01560
+  11: unreachable code
+ponyc/01561
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01562
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01563
+  11: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01564
+  11: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01565
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01566
+  14: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01567
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01568
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01569
+  15: can't use a consumed local or field in an expression
+ponyc/01570
+ponyc/01571
+ponyc/01572
+  21: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01573
+  23: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01574
+ponyc/01575
+  23: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01576
+ponyc/01577
+  9: can't consume let or embed fields
+ponyc/01578
+  9: can't consume let or embed fields
+ponyc/01579
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01580
+ponyc/01581
+ponyc/01582
+  8: unreachable code
+ponyc/01583
+  8: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01584
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01585
+  8: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01586
+  13: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01587
+ponyc/01588
+ponyc/01589
+  11: unreachable code
+ponyc/01590
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01591
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01592
+  11: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01593
+  11: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01594
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01595
+  14: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01596
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01597
+  17: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01598
+  15: can't use a consumed local or field in an expression
+ponyc/01599
+ponyc/01600
+ponyc/01601
+  21: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01602
+  23: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01603
+ponyc/01604
+  23: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01605
+ponyc/01606
+  8: can't consume let or embed fields
+ponyc/01607
+  8: can't consume let or embed fields
+ponyc/01608
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01609
+ponyc/01610
+ponyc/01611
+  9: unreachable code
+ponyc/01612
+  9: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01613
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01614
+  9: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01615
+  12: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01616
+ponyc/01617
+ponyc/01618
+  10: unreachable code
+ponyc/01619
+  10: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01620
+  11: can't reassign to a consumed field in an expression if there is a partial call involved
+ponyc/01621
+  10: consuming a field is only allowed if it is reassigned in the same expression
+ponyc/01622
+  10: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01623
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01624
+  13: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01625
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01626
+  16: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01627
+  14: can't use a consumed local or field in an expression
+ponyc/01628
+ponyc/01629
+ponyc/01630
+  20: Cannot reference consumed field or a field of the same type after consume or in any function called.
+ponyc/01631
+  22: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01632
+ponyc/01633
+  22: Cannot call functions on traits or interfaces after field consume or in any function called.
+ponyc/01634
+ponyc/01635
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01636
+  4: field left undefined in constructor
+  4: constructor with undefined fields is here
+ponyc/01637
+  4: field left undefined in constructor
+  4: constructor with undefined fields is here
+ponyc/01638
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01639
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01640
+ponyc/01641
+ponyc/01642
+ponyc/01643
+ponyc/01644
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01645
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01646
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01647
+ponyc/01648
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01649
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01650
+ponyc/01651
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01652
+ponyc/01653
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01654
+ponyc/01655
+  3: field left undefined in constructor
+  3: constructor with undefined fields is here
+ponyc/01656
+ponyc/01657
+ponyc/01658
+ponyc/01659
+ponyc/01660
+ponyc/01661
+ponyc/01662
+ponyc/01663
+ponyc/01664
+  4: specialization is partial but the default is not
+ponyc/01665
+  4: specialization receiver capability does not match the default
+ponyc/01666
+  4: specialization has a different number of parameters than the default
+ponyc/01667
+  4: specialization parameter type does not match the default
+ponyc/01668
+  4: specialization return type is not a subtype of the default return type
+ponyc/01669
+  4: specialization has a different number of type parameters than the default
+ponyc/01670
+  5: specialization type parameter constraint does not match the default
+ponyc/01671
+  5: specialization is unreachable because a previous guard matches all the same types
+ponyc/01672
+  6: specialization is unreachable because a previous guard matches all the same types
+ponyc/01673
+ponyc/01674
+ponyc/01675
+ponyc/01676
+  6: specialization is unreachable because a previous guard matches all the same types
+ponyc/01677
+ponyc/01678
+ponyc/01679
+ponyc/01680
+ponyc/01681
+ponyc/01682
+  6: specialization is unreachable because a previous guard matches all the same types
+ponyc/01683
+ponyc/01684
+  7: specialization is unreachable because a previous guard matches all the same types
+ponyc/01685
+ponyc/01686
+  6: specialization is unreachable because a previous guard matches all the same types
+ponyc/01687
+  6: type does not implement its provides list
+ponyc/01688
+ponyc/01689
+  6: use return only to exit early from a with block, not at the end
+ponyc/01690
+  6: _ isn't allowed for a variable in a with block
+ponyc/01691
+  6: _ isn't allowed for a variable in a with block
+  6: _ isn't allowed for a variable in a with block
+ponyc/01692
+paths/annotatedrawseq.2--present
+  5: match must have at least one case
+paths/atom.1--location
+  5: couldn't find 'op_and' in 'None'
+paths/barelambda.12--TK_QUESTION
+  5: a bare lambda cannot be partial
+paths/barelambda.3--present
+  5: can't find declaration of 'x'
+paths/barelambda.5--TK_ID
+  5: can't find declaration of 'x'
+paths/barelambda.7--TK_LPAREN_NEW
+  6: can't find declaration of 'x'
+paths/barelambdatype.10--TK_QUESTION
+paths/barelambdatype.12--gencap
+  4: a bare lambda can only have a 'val' capability
+  4: a capability set can only appear in a type constraint
+paths/barelambdatype.13--TK_ALIASED
+paths/barelambdatype.13--TK_EPHEMERAL
+paths/barelambdatype.3--cap
+  4: a bare lambda cannot specify a receiver capability
+paths/barelambdatype.4--TK_ID
+paths/barelambdatype.6--TK_LPAREN_NEW
+paths/binop.2--TK_DIVIDE_TILDE
+  5: couldn't find 'div_unsafe' in 'None'
+paths/binop.2--TK_EQ_TILDE
+  5: couldn't find 'eq_unsafe' in 'None'
+paths/binop.2--TK_GE
+  5: couldn't find 'ge' in 'None'
+paths/binop.2--TK_GE_TILDE
+  5: couldn't find 'ge_unsafe' in 'None'
+paths/binop.2--TK_GT_TILDE
+  5: couldn't find 'gt_unsafe' in 'None'
+paths/binop.2--TK_LE
+  5: couldn't find 'le' in 'None'
+paths/binop.2--TK_LE_TILDE
+  5: couldn't find 'le_unsafe' in 'None'
+paths/binop.2--TK_LSHIFT_TILDE
+  5: couldn't find 'shl_unsafe' in 'None'
+paths/binop.2--TK_LT
+  5: couldn't find 'lt' in 'None'
+paths/binop.2--TK_LT_TILDE
+  5: couldn't find 'lt_unsafe' in 'None'
+paths/binop.2--TK_MINUS
+  5: couldn't find 'sub' in 'None'
+paths/binop.2--TK_MINUS_TILDE
+  5: couldn't find 'sub_unsafe' in 'None'
+paths/binop.2--TK_MOD
+  5: couldn't find 'mod' in 'None'
+paths/binop.2--TK_MOD_TILDE
+  5: couldn't find 'mod_unsafe' in 'None'
+paths/binop.2--TK_MULTIPLY_TILDE
+  5: couldn't find 'mul_unsafe' in 'None'
+paths/binop.2--TK_NE_TILDE
+  5: couldn't find 'ne_unsafe' in 'None'
+paths/binop.2--TK_PLUS_TILDE
+  5: couldn't find 'add_unsafe' in 'None'
+paths/binop.2--TK_REM
+  5: couldn't find 'rem' in 'None'
+paths/binop.2--TK_REM_TILDE
+  5: couldn't find 'rem_unsafe' in 'None'
+paths/binop.2--TK_RSHIFT_TILDE
+  5: couldn't find 'shr_unsafe' in 'None'
+paths/caseatom.1--barelambda
+  5: Last case in match must have a body
+paths/caseatom.1--ffi
+  5: Last case in match must have a body
+paths/caseatom.1--forloop
+  5: Last case in match must have a body
+paths/caseatom.1--lambda
+  5: Last case in match must have a body
+paths/caseatom.1--location
+  5: Last case in match must have a body
+paths/caseatom.1--object
+  5: Last case in match must have a body
+paths/caseatom.1--thisliteral
+  5: Last case in match must have a body
+paths/caseatom.1--whileloop
+  5: Last case in match must have a body
+paths/caseexpr.4--present
+  5: Last case in match must have a body
+paths/caseexpr.5--absent
+  5: Last case in match must have a body
+paths/caseparampattern.1--caseprefix
+  5: Last case in match must have a body
+paths/casepostfix.2--chain
+  5: Last case in match must have a body
+paths/casepostfix.2--dot
+  5: Last case in match must have a body
+paths/casepostfix.2--qualify
+  5: Last case in match must have a body
+  5: Value formal parameters not yet supported
+paths/casepostfix.2--tilde
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_ADDRESS
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_DIGESTOF
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_MINUS
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_MINUS_NEW
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_MINUS_TILDE
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_MINUS_TILDE_NEW
+  5: Last case in match must have a body
+paths/caseprefix.1--TK_NOT
+  5: Last case in match must have a body
+paths/caseprefix.6--caseparampattern
+  5: Last case in match must have a body
+paths/cases.3--none
+  5: match must have at least one case
+paths/const_expr.1--TK_CONSTANT
+  5: Compile time expressions not yet supported
+paths/const_expr.2--postfix
+  5: Compile time expressions not yet supported
+paths/elseif.4--present
+  5: condition must be a Bool
+  5: condition must be a Bool
+paths/elseif.8--absent
+  5: condition must be a Bool
+  5: condition must be a Bool
+paths/elseif.8--elseif
+  5: condition must be a Bool
+  5: condition must be a Bool
+  5: condition must be a Bool
+paths/elseifdef.4--present
+  5: "x" is not a valid platform flag
+  5: "x" is not a valid platform flag
+paths/elseifdef.9--absent
+  5: "x" is not a valid platform flag
+  5: "x" is not a valid platform flag
+paths/elseifdef.9--elseifdef
+  5: "x" is not a valid platform flag
+  5: "x" is not a valid platform flag
+  5: "x" is not a valid platform flag
+paths/elseiftype.3--present
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+paths/ffi.3--TK_STRING
+  5: An FFI call needs a declaration
+paths/ffi.5--TK_LPAREN_NEW
+  5: An FFI call needs a declaration
+paths/ffi.7--named
+  5: FFIs cannot take named arguments
+paths/ffi_param.5--present
+  2: in a type, 'this' can only be used as a viewpoint
+  2: in a type, 'this' can only be used as a viewpoint
+paths/ffi_ret_typearg.1--typeargconst
+  2: Value formal parameters not yet supported
+  2: Compile time expressions not yet supported
+paths/ffi_ret_typearg.1--typeargliteral
+  2: Value formal parameters not yet supported
+paths/ffi_ret_typearg.2--present
+  2: in a type, 'this' can only be used as a viewpoint
+paths/forloop.2--present
+  5: couldn't find 'has_next' in 'None'
+  5: couldn't find 'next' in 'None'
+paths/idseqmulti.2--TK_LPAREN_NEW
+  5: couldn't find 'has_next' in 'None'
+  5: couldn't find 'next' in 'None'
+paths/ifdef.2--present
+  5: "x" is not a valid platform flag
+paths/iftypeguardorext.5--taken
+  5: actor function must specify body
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+paths/iftypeguardorext.5.1--iftypeguardsingle
+  5: actor function must specify body
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+paths/iftypeset.3--present
+  5: in a type, 'this' can only be used as a viewpoint
+  5: in a type, 'this' can only be used as a viewpoint
+paths/lambda.12--TK_QUESTION
+  5: function signature is marked as partial but the function body cannot raise an error
+paths/lambda.3--present
+paths/lambda.5--TK_ID
+paths/lambda.7--TK_LPAREN_NEW
+paths/lambdacaptures.2--TK_LPAREN_NEW
+  6: a bare lambda cannot specify captures
+paths/lambdacaptures.3--thisliteral
+  5: a bare lambda cannot specify captures
+  5: use a named capture to capture 'this'
+paths/lambdacaptures.4--taken
+  5: a bare lambda cannot specify captures
+  5: can't reuse name 'x'
+paths/lambdacaptures.4.1--lambdacapture
+  5: a bare lambda cannot specify captures
+  5: can't reuse name 'x'
+paths/lambdacaptures.4.1--thisliteral
+  5: a bare lambda cannot specify captures
+  5: use a named capture to capture 'this'
+paths/lambdaparam.4--taken
+  5: a lambda parameter must specify a type or be inferable from context
+  5: can't find declaration of 'x'
+paths/lambdaparam.4.1--defaultarg
+  5: a lambda parameter must specify a type or be inferable from context
+  5: can't find declaration of 'x'
+paths/lambdatype.12--gencap
+  4: a capability set can only appear in a type constraint
+paths/lambdatype.13--TK_ALIASED
+paths/lambdatype.13--TK_EPHEMERAL
+paths/lambdatype.4--TK_ID
+paths/lambdatype.5--typeparams
+paths/lambdatype.6--TK_LPAREN_NEW
+paths/local.1--TK_EMBED
+  5: Local variables cannot be embedded
+paths/location.1--TK_LOCATION
+paths/method.13--TK_STRING
+  5: actor function must specify body
+paths/nextarray.4--absent
+  6: an empty array literal must specify the element type or it must be inferable from context
+paths/nextatom.1--barelambda
+  5: Use a semi colon to separate expressions on the same line
+paths/nextatom.1--location
+  5: Use a semi colon to separate expressions on the same line
+paths/nextpostfix.2--chain
+  5: Use a semi colon to separate expressions on the same line
+paths/nextpostfix.2--tilde
+  5: Use a semi colon to separate expressions on the same line
+paths/nextprefix.1--TK_ADDRESS
+  5: Use a semi colon to separate expressions on the same line
+paths/nextprefix.1--TK_DIGESTOF
+  5: Use a semi colon to separate expressions on the same line
+paths/nextprefix.1--TK_MINUS_NEW
+  6: couldn't find 'neg' in 'None'
+paths/nextprefix.1--TK_MINUS_TILDE_NEW
+  6: couldn't find 'neg_unsafe' in 'None'
+paths/nextterm.1--const_expr
+  5: Compile time expressions not yet supported
+  5: Use a semi colon to separate expressions on the same line
+paths/nextterm.1--ifdef
+  5: "x" is not a valid platform flag
+  5: Use a semi colon to separate expressions on the same line
+paths/nextterm.1--with
+  5: Use a semi colon to separate expressions on the same line
+paths/object.2--present
+paths/params.2--ellipsis
+  5: actor function must specify body
+  5: ... may only appear in FFI declarations
+paths/prefix.1--TK_DIGESTOF
+  5: couldn't find 'op_and' in 'None'
+paths/prefix.1--TK_MINUS_NEW
+  5: couldn't find 'op_and' in 'None'
+  5: couldn't find 'neg' in 'None'
+paths/prefix.1--TK_MINUS_TILDE
+  5: couldn't find 'op_and' in 'None'
+  5: couldn't find 'neg_unsafe' in 'None'
+paths/prefix.1--TK_MINUS_TILDE_NEW
+  5: couldn't find 'op_and' in 'None'
+  5: couldn't find 'neg_unsafe' in 'None'
+paths/recover.2--present
+paths/ref.3then.1--type
+  5: a variable declaration requires 'let' or 'var'
+paths/term.1--const_expr
+  5: Consume expressions must specify an identifier or field
+  5: Compile time expressions not yet supported
+paths/tuple.5--taken
+paths/tuple.5.1--rawseq
+paths/typearg.1--typeargconst
+  5: Value formal parameters not yet supported
+  5: Compile time expressions not yet supported
+paths/typeargconst.2--const_expr
+  5: Value formal parameters not yet supported
+  5: Compile time expressions not yet supported
+paths/typeparams.2--TK_LSQUARE_NEW
+  3: a type alias must specify a type
+paths/use_ffi.4--TK_STRING
+  2: in a type, 'this' can only be used as a viewpoint
+paths/use_ffi.6--TK_LPAREN_NEW
+  2: in a type, 'this' can only be used as a viewpoint
+paths/whileloop.2--present
+  5: condition must be a Bool
+paths/with.2--present
+  5: couldn't find 'dispose' in 'None'
+paths/withexpr.3--taken
+  5: can't reuse name 'y'
+paths/withexpr.3.1--withelem
+  5: can't reuse name 'y'

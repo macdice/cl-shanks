@@ -1,0 +1,1349 @@
+use "collections"
+use "pony_test"
+use "time"
+
+actor \nodoc\ Main is TestList
+  new create(env: Env) => PonyTest(env, this)
+  new make() => None
+
+  fun tag tests(test: PonyTest) =>
+    // Tests below function across all systems and are listed alphabetically
+    test(_TestIterAll)
+    test(_TestIterAny)
+    test(_TestIterChain)
+    test.property(_IterChainProperty)
+    test(_TestIterChainDeepPath)
+    test(_TestIterCollect)
+    test(_TestIterCount)
+    test(_TestIterCycle)
+    test(_TestIterCycleEmpty)
+    test(_TestIterDedup)
+    test.property(_IterDedupProperty)
+    test(_TestIterDedupDeepPath)
+    test(_TestIterDedupEdgeCases)
+    test(_TestIterDedupNoneElement)
+    test(_TestIterEnum)
+    test(_TestIterFilter)
+    test.property(_IterFilterProperty)
+    test(_TestIterFilterDeepPath)
+    test(_TestIterFilterEdgeCases)
+    test(_TestIterFilterMap)
+    test.property(_IterFilterMapProperty)
+    test(_TestIterFilterMapDeepPath)
+    test(_TestIterFilterMapEdgeCases)
+    test(_TestIterFind)
+    test(_TestIterFlatMap)
+    test.property(_IterFlatMapProperty)
+    test(_TestIterFlatMapDeepPath)
+    test(_TestIterFold)
+    test(_TestIterInterleave)
+    test(_TestIterInterleaveShortest)
+    test(_TestIterIntersperse)
+    test(_TestIterLast)
+    test(_TestIterMaybeNoneElement)
+    test(_TestIterMap)
+    test(_TestIterNextOr)
+    test(_TestIterNth)
+    test(_TestIterRepeatValue)
+    test(_TestIterRun)
+    test(_TestIterRunDeepPath)
+    test(_TestIterSkip)
+    test(_TestIterSkipWhile)
+    test(_TestIterStepBy)
+    test.property[_StepByInput](_IterStepByProperty)
+    test(_TestIterStepByEdgeCases)
+    test(_TestIterStepByNoneElement)
+    test(_TestIterTake)
+    test(_TestIterTakeWhile)
+    test(_TestIterTakeWhileNoneElement)
+    test(_TestIterUnique)
+    test.property(_IterUniqueProperty)
+    test(_TestIterUniqueDeepPath)
+    test(_TestIterUniqueEdgeCases)
+    test(_TestIterZip)
+
+class \nodoc\ iso _TestIterChain is UnitTest
+  fun name(): String => "itertools/Iter.chain"
+
+  fun apply(h: TestHelper) =>
+    let input0: Array[String] = Array[String]
+    let input1 = ["a"; "b"; "c"]
+    let input2 = ["d"; "e"; "f"]
+    let expected = ["a"; "b"; "c"; "d"; "e"; "f"]
+    var actual = Array[String]
+
+    for x in Iter[String].chain([input1.values(); input2.values()].values()) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](expected, actual)
+    actual.clear()
+
+    for x in
+      Iter[String].chain(
+        [input0.values(); input1.values(); input2.values()].values())
+    do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](expected, actual)
+    actual.clear()
+
+    for x in
+      Iter[String].chain(
+        [input1.values(); input2.values(); input0.values()].values())
+    do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](expected, actual)
+    actual.clear()
+
+    for x in Iter[String].chain([input0.values()].values()) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](input0, actual)
+    actual.clear()
+
+    for x in Iter[String].chain([input0.values(); input0.values()].values()) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](input0, actual)
+    actual.clear()
+
+    for x in Iter[String].chain(Array[Iterator[String]].values()) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](input0, actual)
+    actual.clear()
+
+    h.assert_false(Iter[String].chain(Array[Iterator[String]].values()).has_next())
+
+    let chain =
+      Iter[String].chain(
+        [input0.values(); input1.values(); input0.values()].values())
+    h.assert_true(chain.has_next())
+    try
+      chain.next()?
+      chain.next()?
+      chain.next()?
+      h.assert_false(chain.has_next())
+    else
+      h.fail()
+    end
+
+class \nodoc\ iso _TestIterRepeatValue is UnitTest
+  fun name(): String => "itertools/Iter.repeat_value"
+
+  fun apply(h: TestHelper) ? =>
+    let repeater = Iter[String].repeat_value("a")
+    for _ in Range[USize].till(0, 3) do
+      h.assert_eq[String]("a", repeater.next()?)
+    end
+
+class \nodoc\ iso _TestIterAll is UnitTest
+  fun name(): String => "itertools/Iter.all"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: 1; 3; 6; 7; 9]
+    let is_positive = {(n: I64): Bool => n > 0 }
+    h.assert_true(Iter[I64](input.values()).all(is_positive))
+    input(2)? = -6
+    h.assert_false(Iter[I64](input.values()).all(is_positive))
+
+class \nodoc\ iso _TestIterAny is UnitTest
+  fun name(): String => "itertools/Iter.any"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: -1; -3; 6; -7; -9]
+    let is_positive = {(n: I64): Bool => n > 0 }
+    h.assert_true(Iter[I64](input.values()).any(is_positive))
+    input(2)? = -6
+    h.assert_false(Iter[I64](input.values()).any(is_positive))
+
+class \nodoc\ iso _TestIterCollect is UnitTest
+  fun name(): String => "itertools/Iter.collect"
+
+  fun apply(h: TestHelper) =>
+    let input = [as I64: 1; 2; 3; 4; 5]
+    h.assert_array_eq[I64](
+      input,
+      Iter[I64](input.values()).collect(Array[I64]))
+
+class \nodoc\ iso _TestIterCount is UnitTest
+  fun name(): String => "itertools/Iter.count"
+
+  fun apply(h: TestHelper) =>
+    let input1 = [as I64: 1; 2; 3; 4; 5]
+    h.assert_eq[USize](
+      input1.size(),
+      Iter[I64](input1.values()).count())
+
+    let input2 = Array[I64]
+    h.assert_eq[USize](
+      input2.size(),
+      Iter[I64](input2.values()).count())
+
+class \nodoc\ iso _TestIterCycle is UnitTest
+  fun name(): String => "itertools/Iter.cycle"
+
+  fun apply(h: TestHelper) =>
+    let input = ["a"; "b"; "c"]
+    let expected = ["a"; "b"; "c"; "a"; "b"; "c"; "a"; "b"; "c"; "a"]
+    let actual: Array[String] = Array[String]
+
+    let cycle = Iter[String](input.values()).cycle()
+    h.assert_true(cycle.has_next())
+    try
+      actual.push(cycle.next()?) // 1 "a"
+      actual.push(cycle.next()?) // 2 "b"
+      actual.push(cycle.next()?) // 3 "c"
+      h.assert_true(cycle.has_next())
+      actual.push(cycle.next()?) // 4 "a" <= start first cached cycle
+      actual.push(cycle.next()?) // 5 "b"
+      actual.push(cycle.next()?) // 6 "c"
+      h.assert_true(cycle.has_next())
+      actual.push(cycle.next()?) // 7 "a" <= start second cached cycle
+      actual.push(cycle.next()?) // 8 "b"
+      actual.push(cycle.next()?) // 9 "c"
+      actual.push(cycle.next()?) // 10 "a" <= start third cached cycle
+    else
+      h.fail()
+    end
+
+    h.assert_array_eq[String](expected, actual)
+
+    // single-element source
+    h.assert_array_eq[U64](
+      [as U64: 1; 1; 1],
+      Iter[U64]([as U64: 1].values()).cycle().take(3).collect(Array[U64]))
+
+class \nodoc\ iso _TestIterCycleEmpty is UnitTest
+  fun name(): String => "itertools/Iter.cycle empty"
+
+  fun apply(h: TestHelper) =>
+    let cy = Iter[U64](Array[U64].values()).cycle()
+    h.assert_false(cy.has_next())
+    h.assert_false(cy.has_next())
+    h.assert_error({()? => Iter[U64](Array[U64].values()).cycle().next()? })
+    h.assert_eq[USize](
+      0,
+      Iter[U64](Array[U64].values()).cycle().take(3).count())
+    // chain advances past the empty cycle to the next iterator
+    let empty_cycle = Iter[U64](Array[U64].values()).cycle()
+    let after = [as U64: 7; 8].values()
+    let chained =
+      Iter[U64].chain(
+        [as Iterator[U64]: empty_cycle; after].values())
+    h.assert_eq[USize](2, chained.count())
+
+class \nodoc\ iso _TestIterDedup is UnitTest
+  fun name(): String => "itertools/Iter.dedup"
+
+  fun apply(h: TestHelper) ? =>
+    let iter = Iter[USize]([as USize: 1; 1; 2; 3; 3; 2; 2].values()).dedup()
+    let expected = [as USize: 1; 2; 3; 2]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ iso _TestIterEnum is UnitTest
+  fun name(): String => "itertools/Iter.enum"
+
+  fun apply(h: TestHelper) ? =>
+    let input = ["a"; "b"; "c"]
+    let expected = [as (USize, String): (0, "a"); (1, "b"); (2, "c")]
+
+    let iter = Iter[String](input.values()).enum()
+
+    var i: USize = 0
+    for (n, s) in iter do
+      h.assert_eq[USize](n, expected(i)?._1)
+      h.assert_eq[String](s, expected(i)?._2)
+      i = i + 1
+    end
+    h.assert_eq[USize](i, 3)
+
+class \nodoc\ iso _TestIterFilter is UnitTest
+  fun name(): String => "itertools/Iter.filter"
+
+  fun apply(h: TestHelper) =>
+    let input1 = ["ax"; "bxx"; "c"; "dx"; "exx"; "f"; "g"; "hx"]
+    let input2 = ["ax"; "bxx"; "c"; "dx"; "exx"; "f"; "g"]
+    let input3 = ["c"; "dx"; "exx"; "f"; "g"]
+    let expected = ["c"; "f"; "g"]
+    let actual = Array[String]
+
+    let fn1 = {(x: String): Bool => x.size() == 1 }
+    for x in Iter[String](input1.values()).filter(fn1) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](actual, expected)
+    actual.clear()
+
+    let fn2 = {(x: String): Bool => x.size() == 1 }
+    for x in Iter[String](input2.values()).filter(fn2) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](actual, expected)
+    actual.clear()
+
+    let fn3 = {(x: String): Bool => x.size() == 1 }
+    for x in Iter[String](input3.values()).filter(fn3) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](actual, expected)
+
+class \nodoc\ iso _TestIterFilterMap is UnitTest
+  fun name(): String => "itertools/Iter.filter_map"
+
+  fun apply(h: TestHelper) ? =>
+    let input = ["1"; "2"; "cat"]
+    let iter =
+      Iter[String](input.values())
+        .filter_map[I64](
+          {(s: String): (I64 | None) =>
+            (let i, let c) =
+              try s.read_int[I64]()?
+              else (0, 0)
+              end
+            if c > 0 then i end
+          })
+    h.assert_eq[I64](1, iter.next()?)
+    h.assert_eq[I64](2, iter.next()?)
+    h.assert_false(iter.has_next())
+
+class \nodoc\ iso _TestIterFind is UnitTest
+  fun name(): String => "itertools/Iter.find"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: 1; 2; 3; -4; 5]
+    h.assert_error({() ? =>
+      Iter[I64](input.values()).find({(x: I64): Bool => x == 0 })?
+    })
+    h.assert_eq[I64](-4, Iter[I64](input.values()).find({(x) => x < 0 })?)
+    h.assert_error({() ? =>
+      Iter[I64](input.values()).find({(x) => x < 0 }, 2)?
+    })
+
+    h.assert_eq[I64](5, Iter[I64](input.values()).find({(x) => x > 0 }, 4)?)
+
+class \nodoc\ iso _TestIterFlatMap is UnitTest
+  fun name(): String => "itertools/Iter.flat_map"
+
+  fun apply(h: TestHelper) ? =>
+    h.assert_array_eq[U8](
+      Iter[String](["alpha"; "beta"; "gamma"].values())
+        .flat_map[U8]({(s: String): Iterator[U8] => s.values() })
+        .collect(Array[U8]),
+      [ as U8:
+        'a'; 'l'; 'p'; 'h'; 'a'; 'b'; 'e'; 't'; 'a'; 'g'; 'a'; 'm'; 'm'; 'a'])
+    h.assert_array_eq[U8](
+      Iter[String]([""; "ab"; ""].values())
+        .flat_map[U8]({(s: String): Iterator[U8] => s.values() })
+        .collect(Array[U8]),
+      [as U8: 'a'; 'b'])
+    h.assert_array_eq[U8](
+      Iter[String](["ab"; ""; "cd"].values())
+        .flat_map[U8]({(s: String): Iterator[U8] => s.values() })
+        .collect(Array[U8]),
+      [as U8: 'a'; 'b'; 'c'; 'd'])
+    h.assert_array_eq[U8](
+      Iter[String](["ab"; "cd"; ""].values())
+        .flat_map[U8]({(s: String): Iterator[U8] => s.values() })
+        .collect(Array[U8]),
+      [as U8: 'a'; 'b'; 'c'; 'd'])
+
+    let iter =
+      Iter[U8](Range[U8].till(1, 3))
+        .flat_map[U8]({(n): Iterator[U8] => Range[U8].till(0, n) })
+    h.assert_eq[U8](0, iter.next()?)
+    h.assert_eq[U8](0, iter.next()?)
+    h.assert_eq[U8](1, iter.next()?)
+    h.assert_false(iter.has_next())
+
+class \nodoc\ iso _TestIterFold is UnitTest
+  fun name(): String => "itertools/Iter.fold"
+
+  fun apply(h: TestHelper) =>
+    let ns = [as I64: 1; 2; 3; 4; 5; 6]
+    let sum = Iter[I64](ns.values()).fold[I64](0, {(sum, n) => sum + n })
+    h.assert_eq[I64](sum, 21)
+
+    h.assert_error({() ? =>
+      Iter[I64](ns.values())
+        .fold_partial[I64](0, {(acc, x) ? => error })?
+    })
+
+class \nodoc\ iso _TestIterInterleave is UnitTest
+  fun name(): String => "itertools/Iter.interleave"
+
+  fun apply(h: TestHelper) ? =>
+    let iter =
+      Iter[USize](Range[USize].till(0, 4))
+        .interleave(Range[USize].till(4, 6))
+    let expected = [as USize: 0; 4; 1; 5; 2; 3]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ iso _TestIterInterleaveShortest is UnitTest
+  fun name(): String => "itertools/Iter.interleave_shortest"
+
+  fun apply(h: TestHelper) ? =>
+    let iter =
+      Iter[USize](Range[USize].till(0, 4))
+        .interleave_shortest(Range[USize].till(4, 6))
+    let expected = [as USize: 0; 4; 1; 5; 2]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ iso _TestIterIntersperse is UnitTest
+  fun name(): String => "itertools/Iter.intersperse"
+
+  fun apply(h: TestHelper) ? =>
+    let iter = Iter[USize](Range[USize].till(0, 3)).intersperse(8)
+    let expected = [as USize: 0; 8; 1; 8; 2]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ iso _TestIterLast is UnitTest
+  fun name(): String => "itertools/Iter.last"
+
+  fun apply(h: TestHelper) ? =>
+    let input1 = Array[I64]
+    h.assert_error({() ? => Iter[I64](input1.values()).last()? })
+
+    let input2 = [as I64: 1]
+    h.assert_eq[I64](
+      1,
+      Iter[I64](input2.values()).last()?)
+
+    let input3 = [as I64: 1; 2]
+    h.assert_eq[I64](
+      2,
+      Iter[I64](input3.values()).last()?)
+
+    let input4 = [as I64: 1; 2; 3]
+    h.assert_eq[I64](
+      3,
+      Iter[I64](input4.values()).last()?)
+
+class \nodoc\ iso _TestIterMap is UnitTest
+  fun name(): String => "itertools/Iter.map"
+
+  fun apply(h: TestHelper) =>
+    let input = ["a"; "b"; "c"]
+    let expected = ["ab"; "bb"; "cb"]
+    let actual = Array[String]
+
+    for x in Iter[String](input.values()).map[String]({(x) => x + "b" }) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](actual, expected)
+
+class \nodoc\ iso _TestIterNextOr is UnitTest
+  fun name(): String => "itertools/Iter.next_or"
+
+  fun apply(h: TestHelper) =>
+    let input: (U64 | None) = 42
+    var iter = Iter[U64].maybe(input)
+    h.assert_true(iter.has_next())
+    h.assert_eq[U64](42, iter.next_or(0))
+    h.assert_false(iter.has_next())
+    h.assert_eq[U64](0, iter.next_or(0))
+    h.assert_error({()? => Iter[U64].maybe(None).next()? })
+
+    iter = Iter[U64].maybe(None)
+    h.assert_false(iter.has_next())
+    h.assert_eq[U64](1, iter.next_or(1))
+
+class \nodoc\ iso _TestIterNth is UnitTest
+  fun name(): String => "itertools/Iter.nth"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as USize: 1; 2; 3]
+    h.assert_eq[USize](
+      1,
+      Iter[USize](input.values()).nth(1)?)
+    h.assert_eq[USize](
+      2,
+      Iter[USize](input.values()).nth(2)?)
+    h.assert_eq[USize](
+      3,
+      Iter[USize](input.values()).nth(3)?)
+    h.assert_error({()? => Iter[USize](input.values()).nth(4)? })
+    h.assert_error({()? =>
+        Iter[U8](
+          object is Iterator[U8]
+            var c: U8 = 0
+            fun ref has_next(): Bool => c < 5
+            fun ref next(): U8 =>
+              c = c + 1
+          end).nth(6)?
+    })
+
+class \nodoc\ iso _TestIterRun is UnitTest
+  fun name(): String => "itertools/Iter.run"
+
+  fun apply(h: TestHelper) =>
+    let actions =
+      Map[String, Bool] .> concat(
+        [ ("1", false)
+          ("2", false)
+          ("3", false)
+          ("error", false) ].values())
+
+    let xs = [as I64: 1; 2; 3]
+
+    Iter[I64](xs.values())
+      .map_stateful[None]({(x) => actions(x.string()) = true })
+      .run()
+
+    Iter[I64](
+      object ref is Iterator[I64]
+        fun ref has_next(): Bool => true
+        fun ref next(): I64 ? => error
+      end)
+        .run({ref() => actions("error") = true })
+
+    for (_, v) in actions.pairs() do h.assert_true(v) end
+
+class \nodoc\ iso _TestIterSkip is UnitTest
+  fun name(): String => "itertools/Iter.skip"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: 1]
+    h.assert_error({()? =>
+      Iter[I64](input.values()).skip(1).next()?
+    })
+    input.push(2)
+    h.assert_eq[I64](
+      2,
+      Iter[I64](input.values()).skip(1).next()?)
+    input.push(3)
+    h.assert_eq[I64](
+      3,
+      Iter[I64](input.values()).skip(2).next()?)
+
+    h.assert_false(Iter[I64](input.values()).skip(4).has_next())
+
+class \nodoc\ iso _TestIterSkipWhile is UnitTest
+  fun name(): String => "itertools/Iter.skip_while"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: -1; 0; 1; 2; 3]
+    h.assert_eq[I64](
+      1,
+      Iter[I64](input.values()).skip_while({(x) => x <= 0 }).next()?)
+    h.assert_eq[I64](
+      -1,
+      Iter[I64](input.values()).skip_while({(x) => x < -2 }).next()?)
+
+class \nodoc\ iso _TestIterStepBy is UnitTest
+  fun name(): String => "itertools/Iter.step_by"
+
+  fun apply(h: TestHelper) ? =>
+    let iter = Iter[USize](Range[USize].till(0, 10)).step_by(2)
+    let expected = [as USize: 0; 2; 4; 6; 8]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ val _StepByInput
+  let len: USize
+  let step: USize
+
+  new val create(len': USize, step': USize) =>
+    len = len'
+    step = step'
+
+  fun string(): String iso^ =>
+    let s = recover iso String end
+    s.append("StepByInput(len=")
+    s.append(len.string())
+    s.append(", step=")
+    s.append(step.string())
+    s.append(")")
+    consume s
+
+class \nodoc\ iso _IterStepByProperty is Property[_StepByInput]
+  fun name(): String => "itertools/Iter.step_by (property)"
+
+  fun gen(): Generator[_StepByInput] =>
+    Generators.map2[USize, USize, _StepByInput](
+      Generators.usize(0, 20),
+      Generators.usize(1, 5),
+      {(len, step) => _StepByInput(len, step) })
+
+  fun ref property(input: _StepByInput, h: PropertyHelper) =>
+    let expected = Array[USize]
+    var pos: USize = 0
+    while pos < input.len do
+      expected.push(pos)
+      pos = pos + input.step
+    end
+    let actual =
+      Iter[USize](Range[USize].till(0, input.len))
+        .step_by(input.step)
+        .collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+    // has_next() true must mean next() succeeds
+    let iter =
+      Iter[USize](Range[USize].till(0, input.len))
+        .step_by(input.step)
+    while iter.has_next() do
+      try
+        iter.next()?
+      else
+        h.fail("next() errored when has_next() was true" +
+          " (len=" + input.len.string() +
+          ", step=" + input.step.string() + ")")
+        return
+      end
+    end
+    h.assert_false(
+      iter.has_next(),
+      "has_next() true after exhausting step_by iterator")
+
+class \nodoc\ iso _TestIterStepByEdgeCases is UnitTest
+  fun name(): String => "itertools/Iter.step_by (edge cases)"
+
+  fun apply(h: TestHelper) ? =>
+    // empty source
+    var result = Iter[USize](Array[USize].create().values())
+      .step_by(2).collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    // single element, step > source length
+    result = Iter[USize]([as USize: 42].values())
+      .step_by(2).collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 42], result)
+
+    // single element, step == 1
+    result = Iter[USize]([as USize: 42].values())
+      .step_by(1).collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 42], result)
+
+    // step_by(0) treated as step_by(1)
+    result = Iter[USize]([as USize: 10; 20; 30].values())
+      .step_by(0).collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 10; 20; 30], result)
+
+    // exact multiple: 4 elements, step 2
+    result = Iter[USize]([as USize: 0; 1; 2; 3].values())
+      .step_by(2).collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 2], result)
+
+    // short remainder: 3 elements, step 2
+    result = Iter[USize]([as USize: 0; 1; 2].values())
+      .step_by(2).collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 2], result)
+
+    // last() on short remainder
+    h.assert_eq[USize](
+      2, Iter[USize]([as USize: 0; 1; 2].values()).step_by(2).last()?)
+
+    // has_next() false when fewer than step elements remain
+    let it = Iter[USize]([as USize: 0; 1; 2].values()).step_by(2)
+    h.assert_true(it.has_next())
+    h.assert_eq[USize](0, it.next()?)
+    h.assert_true(it.has_next())
+    h.assert_eq[USize](2, it.next()?)
+    h.assert_false(it.has_next())
+
+    // has_next() is idempotent
+    let it2 = Iter[USize]([as USize: 0; 1; 2; 3].values()).step_by(2)
+    h.assert_true(it2.has_next())
+    h.assert_true(it2.has_next())
+    h.assert_eq[USize](0, it2.next()?)
+    h.assert_true(it2.has_next())
+    h.assert_true(it2.has_next())
+    h.assert_eq[USize](2, it2.next()?)
+    h.assert_false(it2.has_next())
+
+    // empty iterator
+    let e = Iter[USize](Array[USize].create().values()).step_by(3)
+    h.assert_false(e.has_next())
+
+class \nodoc\ iso _TestIterStepByNoneElement is UnitTest
+  fun name(): String => "itertools/Iter.step_by (None element)"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as (USize | None): USize(0); None; USize(2); None; USize(4)]
+    let iter = Iter[(USize | None)](input.values()).step_by(2)
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let u: USize => h.assert_eq[USize](0, u)
+    else h.fail("expected USize(0) as first element")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let u: USize => h.assert_eq[USize](2, u)
+    else h.fail("expected USize(2) as second element")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let u: USize => h.assert_eq[USize](4, u)
+    else h.fail("expected USize(4) as third element")
+    end
+
+    h.assert_false(iter.has_next())
+
+    // None-only source
+    let iter2 = Iter[None]([as None: None; None; None].values()).step_by(2)
+    h.assert_true(iter2.has_next())
+    iter2.next()?
+    h.assert_true(iter2.has_next())
+    iter2.next()?
+    h.assert_false(iter2.has_next())
+
+class \nodoc\ iso _TestIterTake is UnitTest
+  fun name(): String => "itertools/Iter.take"
+
+  fun apply(h: TestHelper) =>
+    h.long_test(Nanos.from_seconds(10))
+    let take: USize = 3
+    let input = ["a"; "b"; "c"; "d"; "e"]
+    let expected = ["a"; "b"; "c"]
+    var actual = Array[String]
+
+    for x in Iter[String](input.values()).take(take) do
+      actual.push(x)
+    end
+
+    h.assert_array_eq[String](expected, actual)
+
+    let infinite =
+      Iter[U64](
+        object ref
+          fun ref has_next(): Bool => true
+          fun ref next(): U64 => 0
+        end)
+
+    h.assert_eq[USize](3, infinite.take(3).collect(Array[U64]).size())
+
+    let short =
+      Iter[U64](
+        object is Iterator[U64]
+          var counter: U64 = 0
+          fun ref has_next(): Bool => false
+          fun ref next(): U64^ => counter = counter + 1
+        end)
+    h.assert_eq[USize](0, short.take(10).collect(Array[U64]).size())
+
+    h.complete(true)
+
+class \nodoc\ iso _TestIterTakeWhile is UnitTest
+  fun name(): String => "itertools/Iter.take_while"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as I64: -1; 0; 1; 2; 3]
+    h.assert_array_eq[I64](
+      [-1; 0],
+      Iter[I64](input.values())
+        .take_while({(x) => x < 1 })
+        .collect(Array[I64]))
+    h.assert_array_eq[I64](
+      input,
+      Iter[I64](input.values())
+        .take_while({(x) => x < 4 })
+        .collect(Array[I64]))
+    h.assert_array_eq[I64](
+      Array[I64],
+      Iter[I64](input.values())
+        .take_while({(x) ? => error })
+        .collect(Array[I64]))
+
+    let infinite =
+      Iter[USize](Range[USize].till(0, 3))
+        .cycle()
+        .take_while({(n) => n < 2 })
+    h.assert_eq[USize](0, infinite.next()?)
+    h.assert_eq[USize](1, infinite.next()?)
+    h.assert_false(infinite.has_next())
+
+    // has_next() must not flip from false to true after predicate rejects
+    let tw = Iter[U64]([as U64: 5; 1].values())
+      .take_while({(x) => x < 3 })
+    h.assert_false(tw.has_next())
+    h.assert_false(tw.has_next())
+
+    // after yielding accepted elements, rejection is permanent
+    let tw2 = Iter[U64]([as U64: 1; 5; 1].values())
+      .take_while({(x) => x < 3 })
+    h.assert_eq[U64](1, tw2.next()?)
+    h.assert_false(tw2.has_next())
+    h.assert_false(tw2.has_next())
+
+    // next() must error when predicate rejects first element
+    h.assert_error(
+      {()? =>
+        Iter[U64]([as U64: 5; 1].values())
+          .take_while({(x) => x < 3 })
+          .next()?
+      })
+
+    // nth must not return a rejected element
+    h.assert_error(
+      {()? =>
+        Iter[U64]([as U64: 5; 1].values())
+          .take_while({(x) => x < 3 })
+          .nth(1)?
+      })
+
+class \nodoc\ iso _TestIterUnique is UnitTest
+  fun name(): String => "itertools/Iter.unique"
+
+  fun apply(h: TestHelper) ? =>
+    let iter = Iter[USize]([as USize: 1; 2; 1; 1; 3; 4; 1].values()).unique()
+    let expected = [as USize: 1; 2; 3; 4]
+
+    var i: USize = 0
+    for v in iter do
+      h.assert_eq[USize](v, expected(i)?)
+      i = i + 1
+    end
+
+class \nodoc\ iso _TestIterZip is UnitTest
+  fun name(): String => "itertools/Iter.zip"
+
+  fun apply(h: TestHelper) =>
+    let input1 = ["a"; "b"; "c"]
+    let input2 = [as U32: 1; 2; 3; 4]
+    let input3 = [as F32: 75.8; 90.1; 82.7; 13.4; 17.9]
+    let input4 = [as I32: 51; 62; 73; 84]
+    let input5 = [as USize: 14; 27; 39]
+
+    let expected1 = ["a"; "b"; "c"]
+    let expected2 = [as U32: 1; 2; 3]
+    let expected3 = [as F32: 75.8; 90.1; 82.7]
+    let expected4 = [as I32: 51; 62; 73]
+    let expected5 = [as USize: 14; 27; 39]
+
+    let actual1 = Array[String]
+    let actual2 = Array[U32]
+    let actual3 = Array[F32]
+    let actual4 = Array[I32]
+    let actual5 = Array[USize]
+
+    for (a1, a2, a3, a4, a5) in
+      Iter[String](input1.values())
+        .zip4[U32, F32, I32, USize](
+          input2.values(),
+          input3.values(),
+          input4.values(),
+          input5.values())
+    do
+      actual1.push(a1)
+      actual2.push(a2)
+      actual3.push(a3)
+      actual4.push(a4)
+      actual5.push(a5)
+    end
+
+    h.assert_array_eq[String](expected1, actual1)
+    h.assert_array_eq[U32](expected2, actual2)
+    h.assert_array_eq[F32](expected3, actual3)
+    h.assert_array_eq[I32](expected4, actual4)
+    h.assert_array_eq[USize](expected5, actual5)
+
+class \nodoc\ iso _IterChainProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.chain (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 99))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let third = input.size() / 3
+    let a = Array[USize]
+    let b = Array[USize]
+    let c = Array[USize]
+    for (i, v) in input.pairs() do
+      if i < third then a.push(v)
+      elseif i < (third * 2) then b.push(v)
+      else c.push(v)
+      end
+    end
+    let result =
+      Iter[USize].chain(
+        [a.values(); b.values(); c.values()].values())
+        .collect(Array[USize])
+    h.assert_array_eq[USize](input, result)
+
+class \nodoc\ iso _IterDedupProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.dedup (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 5))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let expected = Array[USize]
+    var prev: (USize | None) = None
+    for v in input.values() do
+      let is_dup =
+        match prev
+        | let p: USize => p == v
+        else false
+        end
+      if not is_dup then
+        expected.push(v)
+      end
+      prev = v
+    end
+    let actual =
+      Iter[USize](input.values()).dedup().collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+    var last: (USize | None) = None
+    for v in actual.values() do
+      match last
+      | let l: USize =>
+        h.assert_true(v != l, "consecutive duplicate in dedup output")
+      end
+      last = v
+    end
+
+    // has_next() must be false once all elements are consumed
+    let iter = Iter[USize](input.values()).dedup()
+    while iter.has_next() do
+      try iter.next()? end
+    end
+    h.assert_false(
+      iter.has_next(),
+      "has_next() true after exhausting dedup iterator")
+
+class \nodoc\ iso _IterFilterProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.filter (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 99))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let expected = Array[USize]
+    for v in input.values() do
+      if (v % 3) == 0 then expected.push(v) end
+    end
+    let actual =
+      Iter[USize](input.values())
+        .filter({(x: USize): Bool => (x % 3) == 0 })
+        .collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+class \nodoc\ iso _IterFilterMapProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.filter_map (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 99))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let expected = Array[USize]
+    for v in input.values() do
+      if (v % 2) == 0 then expected.push(v * 2) end
+    end
+    let actual =
+      Iter[USize](input.values())
+        .filter_map[USize]({(x: USize): (USize | None) =>
+          if (x % 2) == 0 then x * 2 end
+        })
+        .collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+class \nodoc\ iso _IterFlatMapProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.flat_map (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 4))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let expected = Array[USize]
+    for v in input.values() do
+      for i in Range[USize].till(0, v) do expected.push(i) end
+    end
+    let actual =
+      Iter[USize](input.values())
+        .flat_map[USize](
+          {(x: USize): Iterator[USize] => Range[USize].till(0, x) })
+        .collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+class \nodoc\ iso _IterUniqueProperty is Property[Array[USize]]
+  fun name(): String => "itertools/Iter.unique (property)"
+
+  fun gen(): Generator[Array[USize]] =>
+    Generators.array_of[USize](Generators.usize(0, 20))
+
+  fun ref property(input: Array[USize], h: PropertyHelper) =>
+    let expected = Array[USize]
+    let seen = HashSet[USize, HashIs[USize]]
+    for v in input.values() do
+      if not seen.contains(v) then
+        expected.push(v)
+        seen.set(v)
+      end
+    end
+    let actual =
+      Iter[USize](input.values()).unique().collect(Array[USize])
+    h.assert_array_eq[USize](expected, actual)
+
+    // has_next() must be false once all elements are consumed
+    let iter = Iter[USize](input.values()).unique()
+    while iter.has_next() do
+      try iter.next()? end
+    end
+    h.assert_false(
+      iter.has_next(),
+      "has_next() true after exhausting unique iterator")
+
+class \nodoc\ iso _TestIterChainDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.chain (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let outers = Array[Iterator[USize]](n + 1)
+    for _ in Range[USize].till(0, n) do
+      outers.push(Array[USize].create().values())
+    end
+    outers.push([as USize: 42].values())
+    let result =
+      Iter[USize].chain(outers.values()).collect(Array[USize])
+    h.assert_eq[USize](1, result.size())
+    h.assert_eq[USize](42, try result(0)? else 0 end)
+
+class \nodoc\ iso _TestIterDedupDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.dedup (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let input = Array[USize](n + 1)
+    for _ in Range[USize].till(0, n) do input.push(0) end
+    input.push(1)
+    let result =
+      Iter[USize](input.values()).dedup().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 1], result)
+
+class \nodoc\ iso _TestIterFilterDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.filter (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let result =
+      Iter[USize](Range[USize].till(0, n + 1))
+        .filter({(x: USize): Bool => x == n })
+        .collect(Array[USize])
+    h.assert_eq[USize](1, result.size())
+    h.assert_eq[USize](n, try result(0)? else 0 end)
+
+class \nodoc\ iso _TestIterFilterMapDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.filter_map (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let result =
+      Iter[USize](Range[USize].till(0, n + 1))
+        .filter_map[USize]({(x: USize): (USize | None) =>
+          if x == n then x end
+        })
+        .collect(Array[USize])
+    h.assert_eq[USize](1, result.size())
+    h.assert_eq[USize](n, try result(0)? else 0 end)
+
+class \nodoc\ iso _TestIterFlatMapDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.flat_map (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let result =
+      Iter[USize](Range[USize].till(0, n + 1))
+        .flat_map[USize]({(x: USize): Iterator[USize] =>
+          if x == n then Range[USize].till(0, 3)
+          else Range[USize].till(0, 0)
+          end
+        })
+        .collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 1; 2], result)
+
+class \nodoc\ iso _TestIterUniqueDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.unique (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let input = Array[USize](n + 1)
+    for _ in Range[USize].till(0, n) do input.push(0) end
+    input.push(1)
+    let result =
+      Iter[USize](input.values()).unique().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 1], result)
+
+class \nodoc\ iso _TestIterRunDeepPath is UnitTest
+  fun name(): String => "itertools/Iter.run (deep path)"
+
+  fun apply(h: TestHelper) =>
+    let n: USize = 1_000_000
+    let iter = Iter[USize](Range[USize].till(0, n))
+    iter.run()
+    h.assert_false(iter.has_next())
+
+class \nodoc\ iso _TestIterDedupEdgeCases is UnitTest
+  fun name(): String => "itertools/Iter.dedup (edge cases)"
+
+  fun apply(h: TestHelper) ? =>
+    var result = Iter[USize](Array[USize].create().values())
+      .dedup().collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 1].values())
+      .dedup().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1], result)
+
+    result = Iter[USize]([as USize: 1; 1; 1; 1; 1].values())
+      .dedup().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1], result)
+
+    result = Iter[USize]([as USize: 1; 2; 3; 4; 5].values())
+      .dedup().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1; 2; 3; 4; 5], result)
+
+    result = Iter[USize]([as USize: 1; 2; 1; 2; 1].values())
+      .dedup().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1; 2; 1; 2; 1], result)
+
+    // has_next() must be false when only duplicates remain
+    h.assert_eq[USize](
+      0, Iter[USize]([as USize: 0; 0].values()).dedup().last()?)
+    h.assert_eq[USize](
+      1, Iter[USize]([as USize: 0; 1; 1; 1].values()).dedup().last()?)
+
+    let d = Iter[USize]([as USize: 0; 0].values()).dedup()
+    h.assert_true(d.has_next())
+    h.assert_eq[USize](0, d.next()?)
+    h.assert_false(d.has_next())
+
+    // has_next() is idempotent
+    let d2 = Iter[USize]([as USize: 1; 1; 2].values()).dedup()
+    h.assert_true(d2.has_next())
+    h.assert_true(d2.has_next())
+    h.assert_eq[USize](1, d2.next()?)
+    h.assert_true(d2.has_next())
+    h.assert_true(d2.has_next())
+    h.assert_eq[USize](2, d2.next()?)
+    h.assert_false(d2.has_next())
+
+    // empty iterator
+    let e = Iter[USize](Array[USize].create().values()).dedup()
+    h.assert_false(e.has_next())
+
+class \nodoc\ iso _TestIterFilterEdgeCases is UnitTest
+  fun name(): String => "itertools/Iter.filter (edge cases)"
+
+  fun apply(h: TestHelper) =>
+    var result = Iter[USize](Array[USize].create().values())
+      .filter({(x: USize): Bool => true })
+      .collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 1].values())
+      .filter({(x: USize): Bool => true })
+      .collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1], result)
+
+    result = Iter[USize]([as USize: 1].values())
+      .filter({(x: USize): Bool => false })
+      .collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 1; 2; 3; 4; 5].values())
+      .filter({(x: USize): Bool => true })
+      .collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1; 2; 3; 4; 5], result)
+
+    result = Iter[USize]([as USize: 1; 2; 3; 4; 5].values())
+      .filter({(x: USize): Bool => false })
+      .collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+class \nodoc\ iso _TestIterFilterMapEdgeCases is UnitTest
+  fun name(): String => "itertools/Iter.filter_map (edge cases)"
+
+  fun apply(h: TestHelper) =>
+    var result = Iter[USize](Array[USize].create().values())
+      .filter_map[USize]({(x: USize): (USize | None) => x })
+      .collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 1; 2; 3].values())
+      .filter_map[USize]({(x: USize): (USize | None) => x * 2 })
+      .collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 2; 4; 6], result)
+
+    result = Iter[USize]([as USize: 1; 2; 3].values())
+      .filter_map[USize]({(x: USize): (USize | None) => None })
+      .collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 0; 1; 2; 3; 4].values())
+      .filter_map[USize]({(x: USize): (USize | None) =>
+        if (x % 2) == 0 then x end
+      })
+      .collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 0; 2; 4], result)
+
+class \nodoc\ iso _TestIterUniqueEdgeCases is UnitTest
+  fun name(): String => "itertools/Iter.unique (edge cases)"
+
+  fun apply(h: TestHelper) ? =>
+    var result = Iter[USize](Array[USize].create().values())
+      .unique().collect(Array[USize])
+    h.assert_eq[USize](0, result.size())
+
+    result = Iter[USize]([as USize: 1].values())
+      .unique().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1], result)
+
+    result = Iter[USize]([as USize: 1; 1; 1; 1; 1].values())
+      .unique().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1], result)
+
+    result = Iter[USize]([as USize: 1; 2; 3; 4; 5].values())
+      .unique().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1; 2; 3; 4; 5], result)
+
+    result = Iter[USize]([as USize: 1; 2; 3; 1; 2; 3].values())
+      .unique().collect(Array[USize])
+    h.assert_array_eq[USize]([as USize: 1; 2; 3], result)
+
+    // has_next() must be false when only duplicates remain
+    h.assert_eq[USize](
+      2, Iter[USize]([as USize: 1; 2; 1].values()).unique().last()?)
+    h.assert_eq[USize](
+      4,
+      Iter[USize]([as USize: 1; 2; 3; 4; 1; 2; 3].values())
+        .unique().last()?)
+
+    let u = Iter[USize]([as USize: 1; 1; 1].values()).unique()
+    h.assert_true(u.has_next())
+    h.assert_eq[USize](1, u.next()?)
+    h.assert_false(u.has_next())
+
+    // has_next() is idempotent
+    let u2 = Iter[USize]([as USize: 1; 2; 1; 2].values()).unique()
+    h.assert_true(u2.has_next())
+    h.assert_true(u2.has_next())
+    h.assert_eq[USize](1, u2.next()?)
+    h.assert_true(u2.has_next())
+    h.assert_true(u2.has_next())
+    h.assert_eq[USize](2, u2.next()?)
+    h.assert_false(u2.has_next())
+
+    // empty iterator
+    let e = Iter[USize](Array[USize].create().values()).unique()
+    h.assert_false(e.has_next())
+
+class \nodoc\ iso _TestIterDedupNoneElement is UnitTest
+  fun name(): String => "itertools/Iter.dedup (None element)"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as (USize | None): None; None; USize(1); None]
+    let iter = Iter[(USize | None)](input.values()).dedup()
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | None => None
+    else h.fail("expected None as first element")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let n: USize => h.assert_eq[USize](1, n)
+    else h.fail("expected USize(1) as second element")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | None => None
+    else h.fail("expected None as third element")
+    end
+
+    h.assert_false(iter.has_next())
+
+    // Iter[None] — all elements are None, should dedup to one
+    let iter2 = Iter[None]([as None: None; None; None].values()).dedup()
+    h.assert_true(iter2.has_next())
+    iter2.next()?
+    h.assert_false(iter2.has_next())
+
+class \nodoc\ iso _TestIterTakeWhileNoneElement is UnitTest
+  fun name(): String => "itertools/Iter.take_while (None element)"
+
+  fun apply(h: TestHelper) ? =>
+    let input = [as (USize | None): USize(1); None; USize(2)]
+    let iter = Iter[(USize | None)](input.values())
+      .take_while({(x) => true })
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let n: USize => h.assert_eq[USize](1, n)
+    else h.fail("expected USize(1)")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | None => None
+    else h.fail("expected None")
+    end
+
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | let n: USize => h.assert_eq[USize](2, n)
+    else h.fail("expected USize(2)")
+    end
+
+    h.assert_false(iter.has_next())
+
+class \nodoc\ iso _TestIterMaybeNoneElement is UnitTest
+  fun name(): String => "itertools/Iter.maybe (None element)"
+
+  fun apply(h: TestHelper) ? =>
+    let iter = Iter[(USize | None)].maybe(None)
+    h.assert_true(iter.has_next())
+    match iter.next()?
+    | None => None
+    else h.fail("expected None element")
+    end
+    h.assert_false(iter.has_next())
+
+    let iter2 = Iter[(USize | None)].maybe(USize(42))
+    h.assert_true(iter2.has_next())
+    match iter2.next()?
+    | let n: USize => h.assert_eq[USize](42, n)
+    else h.fail("expected USize(42)")
+    end
+    h.assert_false(iter2.has_next())

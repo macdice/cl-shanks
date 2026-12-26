@@ -1,0 +1,43 @@
+#!/bin/sh
+# Copy the description of Pony that cl-shanks reads, spec/, from its home,
+# https://github.com/macdice/pony-semantics.
+#
+#   tools/update-spec [COMMIT]                 copy a commit (default: the newest)
+#   tools/update-spec --from CHECKOUT [COMMIT] the same, from a checkout of yours
+#   tools/update-spec --check [--from CHECKOUT]
+#                       is spec/ exactly the commit SPEC-COMMIT names?
+#   tools/update-spec --link CHECKOUT          make spec/ a link, to work on both
+#
+# spec/ is never edited here: corrections go to pony-semantics.
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd)
+url=https://github.com/macdice/pony-semantics
+release=pony-0.78.2
+mode=copy from= commit=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --check) mode=check ;;
+    --from) from=$(cd "$2" && pwd); shift ;;
+    --link) mode=link; from=$(cd "$2" && pwd); shift ;;
+    -*) sed -n '2,12s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+    *) commit=$1 ;;
+  esac
+  shift
+done
+if [ $mode = link ]; then
+  rm -rf "$here/spec"; ln -s "$from" "$here/spec"; echo "spec/ is $from"; exit
+fi
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+if [ -z "$from" ]; then git clone -q "$url" "$tmp/repo"; from=$tmp/repo; fi
+if [ $mode = check ]; then commit=$(sed -n 's/^commit //p' "$here/SPEC-COMMIT"); fi
+commit=$(git -C "$from" rev-parse --verify "${commit:-HEAD}^{commit}")
+mkdir "$tmp/spec"
+files=$(git -C "$from" ls-tree --name-only "$commit" | grep -x "LICENSE\|.*\.md\|$release")
+git -C "$from" archive "$commit" $files | (cd "$tmp/spec" && tar xmf -)
+if [ $mode = check ]; then
+  diff -rq "$tmp/spec" "$here/spec" && echo "spec/ is $commit"
+else
+  rm -rf "$here/spec"; mv "$tmp/spec" "$here/spec"
+  printf 'repository %s\ncommit %s\n' "$url" "$commit" > "$here/SPEC-COMMIT"
+  echo "spec/ is now $commit"
+fi
