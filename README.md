@@ -25,16 +25,21 @@ Programs are checked before they run, and one with errors doesn't run:
     ./cl-shanks --check PROGRAM       # only check
     ./cl-shanks --unchecked PROGRAM   # only run
 
-The checker is Shanks's own source, unmodified, in `elisp/`: SBCL compiles it,
-and the shared rules it includes (`spec/pony-0.78.2/pony-0.78.2.rules`),
-through a small Emacs Lisp layer, `src/elisp.lisp`.  To update it, copy
-shanks-{match,grammar,parser,rules,check}.el from Shanks and run `make`.
+The type rules are data, in `spec/`, and `src/rules.lisp` compiles them to
+Lisp functions when cl-shanks is built.  `src/tree.lisp` makes the trees the
+rules match from ponyc's, and `src/host.lisp` has what the rules ask of a
+checker: the context, the operations, and the program around them.  Where the
+shared files don't say what to do, the code says "Unspecified"; those places
+are collected in `doc/gaps.md`, for pony-semantics.
 
-`./run-tests` runs the conformance suite and compares every error with what
-Shanks gives in Emacs (`tests/check.expected`).
+Every package of the program is checked, as ponyc does; the standard library
+is only read.  Of the errors found, those of ponyc's earliest pass are
+reported, as ponyc stops there.
 
-One difference: Shanks checks a program's main package only.  Here each of the
-program's own packages is checked, as ponyc does; the standard library isn't.
+`./run-tests` runs the shared goals, compares the arithmetic compiled here with
+the shared numbers rules, and runs the conformance suite: `tests/not-as-ponyc`
+lists the cases that aren't yet as ponyc's own tests want.  After a change that
+is meant to change the errors, `./run-tests --remake` keeps the new ones.
 
 ## spec/
 
@@ -47,16 +52,12 @@ the description of Pony that hoof, Shanks and Schanks read too, at the commit
     tools/update-spec --link DIR # work on both at once
 
 The lexer, parser and checker are made from its grammar and rules when
-cl-shanks is built.  `./run-tests` also compares the arithmetic compiled here
-with the rules of its `.numbers` file.
-
-As the checker is Shanks's, agreeing with Shanks says nothing about whether the
-rules are right, only that this Emacs Lisp layer works.
+cl-shanks is built.
 
 ## Not ported
 
 `--grammar`, the debugger, the editor support (explanations of errors
 included), and running programs that use `net` or `remote` (`net` can be
 checked against).  Map order is ponyc's, not Shanks's insertion order, so
-`./run-tests` ignores the order of tests/collections's lines.  `packages/` is ponyc 0.78.2's
-standard library (its licence is there).
+`./run-tests` ignores the order of tests/collections's lines.  `packages/` is
+ponyc 0.78.2's standard library (its licence is there).

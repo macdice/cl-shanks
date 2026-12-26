@@ -41,7 +41,8 @@
 (define-condition pony-syntax-error (error)
   ((file :initarg :file :initform nil :accessor err-file)
    (line :initarg :line :reader err-line)
-   (text :initarg :text :reader err-text))
+   (text :initarg :text :reader err-text)
+   (all :initarg :all :initform nil :reader err-all))
   (:report (lambda (c s)
              (format s "~@[~a:~]~d: ~a" (err-file c) (err-line c) (err-text c)))))
 

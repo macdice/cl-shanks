@@ -9,7 +9,10 @@
 
 (defstruct (pn (:constructor make-pn (id value line &optional kids)))
   "A node of ponyc's tree."
-  (id nil :type symbol) value (line 0) (kids nil :type list) (flags nil) (ann nil))
+  (id nil :type symbol) value (line 0) (kids nil :type list) (flags nil) (ann nil)
+  ;; For the checker's order of errors: its token, and the first and last
+  ;; tokens of the rule that made it, or took its parentheses in.
+  (tok nil) (span nil) (outer nil))
 
 (defmethod print-object ((n pn) s)
   (format s "(~a~@[ ~s~]~{ ~s~})" (pn-id n) (pn-value n) (pn-kids n)))
@@ -20,6 +23,7 @@
 ;; The parser's state, as parserapi.c's parser_t.
 (defvar *t* nil) (declaim (type (or null toks) *t*))
 (declaim (type fixnum *pos*))
+(defvar *last-toks* nil "The tokens of the file parsed last.")
 (defglob *pos* 0)
 (defglob *last-matched* nil)
 (defglob *next-flags* nil)
@@ -130,6 +134,7 @@
     (setf *pos* (1+ i))
     (when make
       (let ((n (make-pn (svref *kinds* (svref *kindv* i)) (svref (toks-values *t*) i) (line-of i))))
+        (setf (pn-tok n) i)
         (when *next-flags* (setf (pn-flags n) *next-flags* *next-flags* nil))
         n))))
 
@@ -257,9 +262,13 @@
         (next-flags `(progn (setf *next-flags* ',a) :ok))
         (restart `(progn (setf (st-restart st) ',(append a '(tk_eof))) :ok))))))
 
-(defun rule-complete (st desc)
-  (declare (type st st))
+(defun rule-complete (st desc start)
+  (declare (type st st) (type fixnum start))
   (process-deferred st)
+  (let ((ast (st-ast st)))
+    (when (and ast (> *pos* start))
+      (cond ((null (pn-span ast)) (setf (pn-span ast) (cons start (1- *pos*))))
+            ((member 'ast_flag_in_parens (pn-flags ast)) (setf (pn-outer ast) (cons start (1- *pos*)))))))
   (cond ((or (null (st-restart st)) (member (svref *kinds* (cur)) (st-restart st))) (st-ast st))
         (t (perr (line-of *pos*) "unexpected token ~a after ~a" (token-text *pos*) desc)
            (setf *failed* t)
@@ -273,21 +282,21 @@
                         collect `(defun ,(rule-fn name) (desc)
                                    (declare (ignorable desc)
                                             (optimize (speed 1) (safety 0) (debug 0)))
-                                   (let* ((st (make-st)) (r ,(gen-items items)))
+                                   (let* ((st (make-st)) (start *pos*) (r ,(gen-items items)))
                                      (declare (dynamic-extent st))
-                                     (if (eq r :ok) (rule-complete st desc) r)))))))
+                                     (if (eq r :ok) (rule-complete st desc start) r)))))))
   (def))
 
 (defun parse-octets (src file)
   "The tree of the Pony source SRC (bytes)."
   (handler-case
-      (let* ((*t* (lex src)))
+      (let* ((*t* (setf *last-toks* (lex src))))
         (setf *kindv* (toks-kinds *t*) *pos* 0 *last-matched* nil *next-flags* nil
               *failed* nil *errors* nil *found* nil)
         (let ((ast (parse/file "class, actor, primitive or trait")))
           (setf *kindv* #())
           (when (or *failed* *errors* (not (pn-p ast)))
-            (let ((e (or (car (last *errors*)) (list 1 "syntax error"))))
-              (error 'pony-syntax-error :file file :line (first e) :text (second e))))
+            (let ((e (or (car (last *errors*)) (list 1 "no code found"))))
+              (error 'pony-syntax-error :file file :line (first e) :text (second e) :all (reverse *errors*))))
           ast))
     (pony-syntax-error (e) (unless (err-file e) (setf (err-file e) file)) (error e))))

@@ -4,7 +4,7 @@
 # to build with.
 here=$(cd "$(dirname "$0")" && pwd)
 exe="$here/build/cl-shanks"
-if [ ! -x "$exe" ] || [ -n "$(find "$here/src" "$here/packages" "$here/elisp" "$here/spec/pony-0.78.2/" -newer "$exe" \( -name '*.lisp' -o -name '*.pony' -o -name '*.el' -o -name '*.rules' -o -name '*.grammar' \) ! -path '*/conformance/*' -print | head -1)" ]; then
+if [ ! -x "$exe" ] || [ -n "$(find "$here/src" "$here/packages" "$here/spec/pony-0.78.2/" -newer "$exe" \( -name '*.lisp' -o -name '*.pony' -o -name '*.rules' -o -name '*.grammar' -o -name '*.errors' \) ! -path '*/conformance/*' -print | head -1)" ]; then
   make -C "$here" build/cl-shanks > "$here/build.log" 2>&1 || { tail -20 "$here/build.log" >&2; exit 1; }
 fi
 exec "$exe" "$@"

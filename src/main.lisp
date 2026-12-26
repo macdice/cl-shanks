@@ -9,13 +9,9 @@
 (defun top () (namestring *top*))
 
 (defun prepare-checker ()
-  (let ((b (concatenate 'string (top) "packages/builtin")))
-    (setq #_shanks-check-builtin-directory b)
-    ;; The library's sources, read into the image.
-    (#_shanks-check-real-builtin)
-    (dolist (p *standard-packages*)
-      (dolist (f (#_directory-files (concatenate 'string (top) "packages/" p) t "\\.pony\\'"))
-        (#_shanks-check--parse-file-cached f p)))))
+  "Read the library's sources for the checker, too."
+  (cl-shanks.check::builtin-modules)
+  (dolist (p *standard-packages*) (let ((d (concatenate 'string (top) "packages/" p))) (cl-shanks.check::library-package d d))))
 
 (defun prepare-image ()
   "Load the standard library, so that programs start with it parsed."
@@ -26,10 +22,6 @@
     (dolist (p *standard-packages*) (load-package p dir))
     (maphash (lambda (k p) (declare (ignore k)) (setf (pkg-loaded p) t)) *packages*)
     (prepare-checker)))
-
-(defun elisp-in-image (file)
-  "Load the Elisp FILE into the running image: for tests."
-  (load-elisp file))
 
 (defun split-path (s)
   (loop with start = 0 for e = (position #\: s :start start)
@@ -88,7 +80,6 @@
           sb-ext:*gc-run-time* 0
           *policy* (let ((p (sb-posix:getenv "CL_SHANKS_POLICY"))) (if p (let ((*package* (find-package :cl-shanks))) (read-from-string p)) *policy*))
           (sb-ext:bytes-consed-between-gcs) (* 1048576 (parse-integer (or (sb-posix:getenv "CL_SHANKS_NURSERY") "500")))
-          #_default-directory (as-dir (sb-posix:getcwd))
           *fnv* (equal (sb-posix:getenv "CL_SHANKS_HASH") "fnv")
           *search-path* (append *search-path* (split-path (or (sb-posix:getenv "PONYPATH") ""))))
     (when *times* (push (lambda () (format *error-output* "gc: ~,2fs ~dMB~%" (/ sb-ext:*gc-run-time* 1000000.0) (ash (sb-kernel:dynamic-usage) -20))) sb-ext:*after-gc-hooks*))
@@ -107,9 +98,9 @@
                                             (funcall (find-symbol "PROFILE-RUN" :cl-shanks) (lambda () (if (checked-ok (second args)) 0 1))))
                                            ((second args) (if (checked-ok (second args)) 0 1))
                                            (t (format stderr "usage: cl-shanks --check FILE-OR-DIRECTORY~%") 2)))
-                                    ((string= (first args) "--elisp")
-                                     ;; For tests: a file of Elisp, then a form.
-                                     (load-elisp (second args)) (eval (el-read (make-buf (third args)))) 0)
+                                    ((string= (first args) "--selftest")
+                                     ;; The release's directory in spec/, and a file for the conformance suite's errors.
+                                     (cl-shanks.check::selftest (second args) (third args)) 0)
                                     (t (let ((check t) (path (pop args)))
                                          (when (string= path "--unchecked") (setf check nil path (pop args)))
                                          (cond ((null path) (format stderr "usage: cl-shanks [--check | --unchecked] FILE-OR-DIRECTORY [ARGS...]~%") 2)

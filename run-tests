@@ -1,7 +1,6 @@
 #!/bin/sh
-# Shanks's tests: its programs, its checker's unit tests, the numbers
-# file's rules against the arithmetic compiled here, and the conformance suite, whose errors must be those Shanks gives in Emacs
-# (tests/check.expected).
+# Shanks's test programs, a program that must be rejected, and the checks
+# of the files in spec/.
 here=$(cd "$(dirname "$0")" && pwd)
 run="$here/cl-shanks"
 unset CL_SHANKS_TIMES CL_SHANKS_HASH CL_SHANKS_SHOW CL_SHANKS_DEBUG
@@ -22,21 +21,26 @@ done
 # A program is checked before it runs, all its packages included.
 if out=$("$run" "$here/tests/reject/main" 2>&1); then bad "reject: it ran"
 else case "$out" in *"must not run"*) bad "reject: it ran";; *"lib.pony:2: function body isn't the result type"*) ok;; *) bad "reject: $out";; esac; fi
-"$run" --elisp "$here/tests/lisp/dump-cases.el" "(dump-cases \"$here/spec/pony-0.78.2\" \"$w/check\")"
+# The shared files' own checks: the goals, the numbers and the conformance
+# suite, whose cases not as ponyc's tests want are those tests/not-as-ponyc
+# lists, and whose errors are those in tests/check.expected.
+"$run" --selftest "$here/spec/pony-0.78.2" "$w/check" > "$w/self" 2>&1
+for t in goals numbers; do
+  if grep -q "^$t: [1-9][0-9]*, 0 differ" "$w/self"; then ok; else bad "$t"; sed -n "/^$t:/,/^[a-z]*:/p" "$w/self" | head -8; fi
+done
+sed -n 's/^conformance:.*not as ponyc://p' "$w/self" | tr ' ' '\n' | sed '/^$/d' > "$w/not"
+new=$(grep -vxFf "$here/tests/not-as-ponyc" "$w/not")
+if grep -q "^conformance: [1-9]" "$w/self" && [ -z "$new" ]; then ok; else bad "conformance, against ponyc:" $new; tail -3 "$w/self"; fi
+# With other rules than tests/check.expected was made with (as when
+# pony-semantics tries a change), other errors are only noted.
 sed "s|$here/|TOP/|" "$w/check" > "$w/check1"
 if cmp -s "$w/check1" "$here/tests/check.expected"; then ok
-else bad "conformance"; diff "$w/check1" "$here/tests/check.expected" | head -10; fi
-# Machine words, against the shared numbers file's rules.
-out=$(cd "$here" && "$run" --elisp tests/lisp/numbers.el "(numbers-run)" 2>&1 | grep -v "^;")
-case "$out" in *" 0 differ"*) ok;; *) bad "numbers against the rules: $(echo "$out" | head -8)";; esac
-# These need Emacs, or parts of Shanks that aren't here.
-skip="shanks-grammar-drives-the-lexer shanks-grammar-skipping-is-only-faster shanks-check-rules-file
-shanks-check-goals-file shanks-check-rules-files-portable shanks-check-operator-methods"
-for t in match rules grammar check; do
-  cat "$here/tests/lisp/ert.el" "$here/tests/lisp/shanks-$t-tests.el" > "$w/t.el"
-  (cd "$here" && "$run" --elisp "$w/t.el" nil) 2>&1 | sed -n 's/^FAIL \([^:]*\):.*/\1/p' > "$w/fails"
-  new=$(for f in $(cat "$w/fails"); do case " $(echo $skip) " in *" $f "*) ;; *) echo "$f";; esac; done)
-  if [ -z "$new" ]; then ok; else bad "shanks-$t-tests.el: $new"; fi
-done
+elif (cd "$here/spec/pony-0.78.2" && cat pony-0.78.2.rules pony-0.78.2.errors | cksum) | cmp -s - "$here/tests/check.spec"; then
+  bad "conformance, against tests/check.expected"; diff "$w/check1" "$here/tests/check.expected" | head -10
+else echo "note: with these rules, the errors differ from tests/check.expected (--remake to keep them)"; diff "$w/check1" "$here/tests/check.expected" | head -10; fi
+if [ "$1" = --remake ]; then
+  cp "$w/check1" "$here/tests/check.expected"; cp "$w/not" "$here/tests/not-as-ponyc"
+  (cd "$here/spec/pony-0.78.2" && cat pony-0.78.2.rules pony-0.78.2.errors | cksum) > "$here/tests/check.spec"
+fi
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

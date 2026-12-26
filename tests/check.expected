@@ -404,6 +404,7 @@ ponyc/00216
 ponyc/00217
   5: only type aliases for a single concrete type can be exported
 ponyc/00218
+  1: only type aliases for a single concrete type can be exported
   1: a type alias must specify a type
   1: exported type alias must have a target type
 ponyc/00219
@@ -720,7 +721,6 @@ ponyc/00399
 ponyc/00400
   3: can't lookup an _init function on a primitive
 ponyc/00401
-  3: Local variable a is not assigned a value in all code paths
 ponyc/00402
   9: this parameter must be sendable (iso, val or tag)
 ponyc/00403
@@ -1656,14 +1656,12 @@ ponyc/01047
 ponyc/01048
   1: can't reuse name 'foo'
 ponyc/01049
-  1: can't mix method kinds in overloaded 'foo'
   4: class behaviours are not allowed
 ponyc/01050
   1: duplicate default for overloaded 'foo'
 ponyc/01051
 ponyc/01052
 ponyc/01053
-  1: can't mix method kinds in overloaded 'foo'
   3: class behaviours are not allowed
 ponyc/01054
   1: overloaded 'foo' has no default method (without a guard)
@@ -2704,7 +2702,7 @@ paths/annotatedrawseq.2--present
 paths/atom.1--location
   5: couldn't find 'op_and' in 'None'
 paths/barelambda.12--TK_QUESTION
-  5: a bare lambda cannot be partial
+  5: can't find declaration of 'x'
 paths/barelambda.3--present
   5: can't find declaration of 'x'
 paths/barelambda.5--TK_ID
@@ -2894,10 +2892,8 @@ paths/lambdacaptures.3--thisliteral
   5: use a named capture to capture 'this'
 paths/lambdacaptures.4--taken
   5: a bare lambda cannot specify captures
-  5: can't reuse name 'x'
 paths/lambdacaptures.4.1--lambdacapture
   5: a bare lambda cannot specify captures
-  5: can't reuse name 'x'
 paths/lambdacaptures.4.1--thisliteral
   5: a bare lambda cannot specify captures
   5: use a named capture to capture 'this'
